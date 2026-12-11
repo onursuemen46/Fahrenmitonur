@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -7,18 +8,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Teko:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0f130f;
-      --panel-bg: #182017;
-      --panel-border: #334231;
-      --accent-green: #4d6645;
-      --highlight-yellow: #cfa144;
+      --bg-dark: #101010;
+      --panel-bg: #1c1c1c;
+      --panel-border: #3a3a3a;
+      --accent-green: #f39a32;
+      --highlight-yellow: #ffad42;
       --alert-red: #ff3333;
-      --text-main: #d3dad1;
-      --text-dim: #738370;
-      --slot-bg: #101510;
-      --color-frei: #cfa144;
-      --color-gebucht: #4d6645;
-      --color-pause: #5B7036;
+      --text-main: #e6e6e6;
+      --text-dim: #a0a0a0;
+      --slot-bg: #141414;
+      --color-frei: #ffad42;
+      --color-gebucht: #f39a32;
+      --color-pause: #66513d;
       --color-theorie: #FF5252;
       --color-termin: #3498DB;
       --color-empty: #444444;
@@ -100,7 +101,7 @@
     .form-group input, .form-group select {
       width: 100%;
       padding: 10px;
-      background: #090c09;
+      background: #111111;
       border: 1px solid var(--panel-border);
       color: var(--text-main);
       font-family: 'Share Tech Mono', monospace;
@@ -189,7 +190,7 @@
       font-size: 1.2rem;
       color: var(--highlight-yellow);
       letter-spacing: 1px;
-      background: #090c09;
+      background: #111111;
       border: 1px dashed var(--panel-border);
       padding: 2px 6px;
       text-align: center;
@@ -199,7 +200,7 @@
 
     .slot-time-clickable:hover {
       border-color: var(--highlight-yellow);
-      background: rgba(207, 161, 68, 0.1);
+      background: rgba(243, 154, 50, 0.12);
     }
 
     .slot-time-static {
@@ -359,7 +360,7 @@
     }
 
     .time-scroll-box {
-      background: #090c09;
+      background: #111111;
       border: 1px solid var(--panel-border);
       height: 160px;
       overflow-y: auto;
@@ -396,7 +397,7 @@
 
     .chip-btn {
       flex: 1;
-      background: #090c09;
+      background: #111111;
       border: 1px solid var(--panel-border);
       color: var(--text-main);
       padding: 6px;
@@ -427,63 +428,56 @@
   </header>
 
   <!-- AUTH SECTION -->
-  <div id="auth-section">
-    <div class="auth-card">
-      <h2>[ ANMELDUNG ]</h2>
-      <p style="font-size:0.8rem; color:var(--text-dim); margin-bottom:15px;">
-        Fahrschüler: Vom Fahrlehrer angelegten Namen eingeben. Bei der Erst-Anmeldung vergibst du deine eigene PIN.
-      </p>
-
-      <div class="form-group">
-        <label>VOR- & NACHNAME</label>
-        <input type="text" id="login-id" placeholder="z. B. Max Mustermann">
-      </div>
-
-      <div class="form-group" id="pin-group">
-        <label>PIN (4-STELLIG)</label>
-        <input type="password" id="login-pin" placeholder="****" maxlength="4">
-      </div>
-
-      <button id="login-btn" class="btn-mil" style="width: 100%;">EINLOGGEN</button>
-
-      <div id="first-login-notice" class="hidden" style="margin-top: 15px; border-top: 1px solid var(--panel-border); padding-top: 10px;">
-        <p style="font-size: 0.75rem; color: var(--highlight-yellow);">Willkommen! Bitte vergib bei deiner ersten Anmeldung deine eigene 4-stellige PIN:</p>
-        <div class="form-group" style="margin-top: 10px;">
-          <input type="password" id="new-pin" placeholder="Neue Wunsch-PIN" maxlength="4">
-        </div>
-        <button id="set-pin-btn" class="btn-mil" style="width: 100%;">PIN SPEICHERN & EINLOGGEN</button>
-      </div>
+  <div id="auth-section" class="auth-card">
+    <h2>Systemzugang</h2>
+    <div class="form-group">
+      <label for="username">Benutzername</label>
+      <input type="text" id="username" autocomplete="username">
     </div>
+    <div class="form-group">
+      <label for="password">PIN / Passwort</label>
+      <input type="password" id="password" autocomplete="current-password">
+    </div>
+    <button id="login-btn" class="btn-mil" style="width:100%">Anmelden</button>
+    <p id="login-error" style="color:#ff3333; margin-top:10px;"></p>
   </div>
 
-  <!-- MAIN APP SECTION -->
-  <div id="app-screen" class="hidden">
-
+  <!-- MAIN APP -->
+  <main id="app-section" class="hidden">
     <div id="admin-panel" class="admin-panel hidden">
-      <h3>COMMANDER PANEL (FAHRLEHRER)</h3>
-      <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
-        <input type="text" id="new-student-name" placeholder="Name des neuen Fahrschülers" style="flex: 1; min-width: 200px; padding: 8px; background: #000; color: #fff; border: 1px solid var(--panel-border);">
-        <button id="add-student-btn" class="btn-mil">+ Fahrschüler anlegen</button>
-        <button id="reset-times-btn" class="btn-mil btn-alert">Zeiten auf DSTT zurücksetzen</button>
+      <h2>Admin-Kontrolle</h2>
+      <div class="form-group">
+        <label for="admin-new-student">Neuen Fahrschüler anlegen</label>
+        <input type="text" id="admin-new-student" placeholder="Name des Fahrschülers">
       </div>
+      <div class="form-group">
+        <label for="admin-new-pin">PIN festlegen</label>
+        <input type="text" id="admin-new-pin" placeholder="PIN">
+      </div>
+      <button id="admin-add-student-btn" class="btn-mil">Fahrschüler anlegen</button>
+      <div id="admin-student-list" style="margin-top:15px;"></div>
     </div>
 
-    <div class="day-tabs" id="day-tabs-container"></div>
-    <div id="schedule-container"></div>
-  </div>
+    <div class="day-tabs" id="day-tabs"></div>
+    <div class="day-column">
+      <div class="day-header">
+        <span id="active-day-title">Montag</span>
+        <span id="day-summary"></span>
+      </div>
+      <div class="slots-grid" id="slots-grid"></div>
+    </div>
+  </main>
 
-  <!-- BOOKING / ASSIGNMENT MODAL -->
+  <!-- BOOKING MODAL -->
   <div id="booking-modal" class="modal">
     <div class="modal-content">
-      <h3 id="modal-title">FAHRSTUNDE BUCHEN / VERGEBEN</h3>
-
+      <h2>Fahrstunde verwalten</h2>
       <div class="form-group" id="student-select-group">
-        <label>FAHRSCHÜLER WÄHLEN</label>
+        <label for="modal-student-select">Fahrschüler</label>
         <select id="modal-student-select"></select>
       </div>
-
       <div class="form-group" id="lesson-type-group">
-        <label>FAHRTSTUNDEN-TYP WÄHLEN</label>
+        <label for="modal-lesson-type-select">Fahrstundentyp</label>
         <select id="modal-lesson-type-select">
           <option value="Übungsfahrt">Übungsfahrt</option>
           <option value="Sonderfahrt">Sonderfahrt</option>
@@ -491,578 +485,420 @@
           <option value="Prüfungssimulation">Prüfungssimulation</option>
           <option value="Fahrprüfung">Fahrprüfung</option>
           <option value="Schaltwagen">Schaltwagen</option>
-          <option value="Termin">Termin</option>
         </select>
       </div>
-
       <div class="form-group">
-        <label>ABHOLORT WÄHLEN</label>
+        <label for="modal-location-select">Abholort</label>
         <select id="modal-location-select">
-          <option value="Biedenkopf, Fahrschule">Biedenkopf, Fahrschule</option>
-          <option value="Biedenkopf, Bahnhof">Biedenkopf, Bahnhof</option>
-          <option value="Biedenkopf, Wissenscampus">Biedenkopf, Wissenscampus</option>
-          <option value="Biedenkopf, Marktplatz">Biedenkopf, Marktplatz</option>
-          <option value="Biedenkopf, Kaufland">Biedenkopf, Kaufland</option>
-          <option value="Friedensdorf, Fahrschule">Friedensdorf, Fahrschule</option>
-          <option value="Dautphe, Fuhrpark Netsch">Dautphe, Fuhrpark Netsch</option>
-          <option value="Dautphe, REWE">Dautphe, REWE</option>
+          <option value="">-- Bitte wählen --</option>
+          <option value="Biedenkopf">Biedenkopf</option>
+          <option value="Friedensdorf">Friedensdorf</option>
+          <option value="Dautphe">Dautphe</option>
           <option value="LTS Schule">LTS Schule</option>
           <option value="BSB">BSB</option>
           <option value="Arbeitsort">Arbeitsort</option>
           <option value="Zuhause">Zuhause</option>
         </select>
       </div>
-
       <div class="modal-actions">
-        <button id="modal-free-btn" class="btn-mil hidden" style="border-color: var(--color-frei);">frei</button>
-        <button id="modal-termin-btn" class="btn-mil hidden" style="border-color: var(--color-termin);">Termin</button>
-        <button id="modal-theorie-btn" class="btn-mil hidden" style="border-color: var(--color-theorie);">Theorieunterricht</button>
-        <button id="modal-pause-btn" class="btn-mil hidden" style="border-color: var(--color-pause);">Pause</button>
-        <button id="modal-reset-btn" class="btn-mil hidden" style="border-color: var(--text-dim);">-</button>
         <button id="modal-save-btn" class="btn-mil">Speichern</button>
-        <button id="modal-cancel-btn" class="btn-mil btn-alert">Abbrechen</button>
+        <button id="modal-termin-btn" class="btn-mil">Termin</button>
+        <button id="modal-theorie-btn" class="btn-mil">Theorie</button>
+        <button id="modal-pause-btn" class="btn-mil">Pause</button>
+        <button id="modal-reset-btn" class="btn-mil btn-alert">Reset (-)</button>
+        <button id="modal-free-btn" class="btn-mil">Frei</button>
+        <button id="modal-cancel-btn" class="btn-mil">Abbrechen</button>
       </div>
     </div>
   </div>
 
-  <!-- TIME CLOCK MODAL -->
+  <!-- TIME EDITOR MODAL -->
   <div id="time-clock-modal" class="modal">
-    <div class="modal-content" style="max-width: 480px;">
-      <h3>ZEITSPANNE EINSTELLEN</h3>
-      <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 10px;" id="time-clock-subtitle"></p>
-
+    <div class="modal-content">
+      <h2>Uhrzeit bearbeiten</h2>
       <div class="time-picker-grid">
         <div class="time-picker-column">
-          <h4>STARTUHRZEIT</h4>
-          <div class="time-scroll-box" id="start-time-scroll"></div>
+          <h4>Startzeit</h4>
+          <div id="start-time-scroll" class="time-scroll-box"></div>
         </div>
         <div class="time-picker-column">
-          <h4>ENDUHRZEIT</h4>
-          <div class="time-scroll-box" id="end-time-scroll"></div>
+          <h4>Endzeit</h4>
+          <div id="end-time-scroll" class="time-scroll-box"></div>
         </div>
       </div>
-
-      <div style="margin-top: 15px;">
-        <label style="font-size: 0.8rem; color: var(--text-dim);">SCHNELL-DAUER WÄHLEN</label>
-        <div class="quick-duration-chips">
-          <button class="chip-btn" onclick="applyQuickDuration(15)">15 Min.</button>
-          <button class="chip-btn" onclick="applyQuickDuration(30)">30 Min.</button>
-          <button class="chip-btn" onclick="applyQuickDuration(45)">45 Min.</button>
-          <button class="chip-btn" onclick="applyQuickDuration(55)">55 Min.</button>
-          <button class="chip-btn" onclick="applyQuickDuration(60)">60 Min.</button>
-          <button class="chip-btn" onclick="applyQuickDuration(90)">90 Min.</button>
-        </div>
+      <div class="quick-duration-chips">
+        <button class="chip-btn" onclick="applyQuickDuration(45)">45 Min.</button>
+        <button class="chip-btn" onclick="applyQuickDuration(60)">60 Min.</button>
+        <button class="chip-btn" onclick="applyQuickDuration(90)">90 Min.</button>
+        <button class="chip-btn" onclick="applyQuickDuration(120)">120 Min.</button>
       </div>
-
-      <div class="modal-actions" style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
-        <button id="time-clock-cancel" class="btn-mil btn-alert" style="width: 100%;">Abbrechen</button>
-        <button id="time-clock-delete" class="btn-mil btn-alert" style="width: 100%; border-color: var(--alert-red);">Uhrzeit löschen</button>
-        <button id="time-clock-save" class="btn-mil" style="width: 100%;">Zeit übernehmen</button>
+      <div class="modal-actions">
+        <button id="time-clock-save" class="btn-mil">Zeit speichern</button>
+        <button id="time-clock-delete" class="btn-mil btn-alert">Zeit löschen</button>
+        <button id="time-clock-cancel" class="btn-mil">Abbrechen</button>
       </div>
     </div>
   </div>
 
-  <!-- FIREBASE INTEGRATION -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getDatabase, ref, set, push, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      update,
+      onValue,
+      remove
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyDVtSHIaWbAqWd6uPZYronIv7_EXkx4zM",
+      apiKey: "<SECRET>",
       authDomain: "fahrenmitonur.firebaseapp.com",
       databaseURL: "https://fahrenmitonur-default-rtdb.europe-west1.firebasedatabase.app",
       projectId: "fahrenmitonur",
       storageBucket: "fahrenmitonur.firebasestorage.app",
-      messagingSenderId: "241473711283",
-      appId: "1:241473711283:web:27fbf7591c477f332794c6"
+      messagingSenderId: "104146779806",
+      appId: "1:104146779806:web:xxxxxxxxxxxxxxxx"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    // DSTT-Standard: 90-Minuten-Blöcke ab 07:00 Uhr.
-    // Pause: 17:30-18:00 Uhr.
-    // Montag bis Donnerstag: 18:00-19:30 Uhr Theorieunterricht.
-    // Zusätzlicher letzter Block: 22:30-24:00 Uhr.
-    const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-
-    const DEFAULT_TIME_SLOTS_STANDARD = [
-      { id: "s1", time: "07:00 - 08:30", duration: 90 },
-      { id: "s2", time: "08:30 - 10:00", duration: 90 },
-      { id: "s3", time: "10:00 - 11:30", duration: 90 },
-      { id: "s4", time: "11:30 - 13:00", duration: 90 },
-      { id: "s5", time: "13:00 - 14:30", duration: 90 },
-      { id: "s6", time: "14:30 - 16:00", duration: 90 },
-      { id: "s7", time: "16:00 - 17:30", duration: 90 },
-      { id: "s8", time: "17:30 - 18:00", duration: 30 },
-      { id: "s9", time: "18:00 - 19:30", duration: 90 },
-      { id: "s10", time: "19:30 - 21:00", duration: 90 },
-      { id: "s11", time: "21:00 - 22:30", duration: 90 },
-      { id: "s12", time: "22:30 - 24:00", duration: 90 }
-    ];
-
-    const DEFAULT_TIME_SLOTS_FREITAG = DEFAULT_TIME_SLOTS_STANDARD;
-
-    function createDefaultWeekSchedule() {
-      const schedule = {};
-
-      DAYS.forEach(day => {
-        DEFAULT_TIME_SLOTS_STANDARD.forEach(slot => {
-          const isTheory =
-            ["Montag", "Dienstag", "Mittwoch", "Donnerstag"].includes(day)
-            && slot.time === "18:00 - 19:30";
-
-          const isBreak = slot.time === "17:30 - 18:00";
-
-          schedule[`${day}_${slot.id}`] = {
-            status: isTheory
-              ? "Theorieunterricht"
-              : (isBreak ? "Pause" : "-"),
-            type: "Übungsfahrt",
-            location: ""
-          };
-        });
-      });
-
-      return schedule;
-    }
-
-    const DEFAULT_WEEK_SCHEDULE = createDefaultWeekSchedule();
-
+    let userRole = null;
+    let currentUser = null;
     let activeDay = "Montag";
-
-    let currentUser = localStorage.getItem('hq_current_user') || null;
-    let userRole = localStorage.getItem('hq_user_role') || null;
-    let dbUsers = {};
     let weekData = {};
-    let customTimeSlots = {};
-
-    function getSlotsForDay(day) {
-      if (customTimeSlots && customTimeSlots[`ZEITEN_${day}`]) {
-        return customTimeSlots[`ZEITEN_${day}`];
-      }
-
-      if (day === "Freitag") {
-        return DEFAULT_TIME_SLOTS_FREITAG;
-      }
-
-      return DEFAULT_TIME_SLOTS_STANDARD;
-    }
-
-    function flexCalculateDuration(timeStr) {
-      const parts = timeStr.split('-');
-      if (parts.length !== 2) return null;
-
-      const parseMinutes = (str) => {
-        const match = str.trim().match(/^(\d{1,2}):(\d{2})$/);
-        if (!match) return null;
-        return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
-      };
-
-      const start = parseMinutes(parts[0]);
-      const end = parseMinutes(parts[1]);
-
-      if (start === null || end === null) return null;
-
-      let diff = end - start;
-      if (diff <= 0) diff += 24 * 60;
-
-      return diff;
-    }
-
-    onValue(ref(db, "schueler/"), (snapshot) => {
-      dbUsers = snapshot.val() || {};
-      if (userRole === "admin") loadStudentList();
-    });
-
-    onValue(ref(db, "wochenplan/"), (snapshot) => {
-      weekData = snapshot.val() || {};
-
-      if (!weekData || Object.keys(weekData).length === 0) {
-        weekData = DEFAULT_WEEK_SCHEDULE;
-      }
-
-      if (currentUser) renderSchedule();
-    });
-
-    onValue(ref(db, "wochenstruktur/"), (snapshot) => {
-      customTimeSlots = snapshot.val() || {};
-      if (currentUser) renderSchedule();
-    });
-
-    if (currentUser && userRole) {
-      initApp();
-    }
-
-    document.getElementById('login-btn').addEventListener('click', () => {
-      const inputId = document.getElementById('login-id').value.trim();
-      const pin = document.getElementById('login-pin').value.trim();
-
-      if (pin === "0888") {
-        userRole = "admin";
-        currentUser = "Fahrlehrer (Admin)";
-        saveSession();
-        initApp();
-        return;
-      }
-
-      if (!inputId) {
-        alert("Bitte gib deinen Namen ein!");
-        return;
-      }
-
-      const userEntry = Object.entries(dbUsers).find(([id, s]) =>
-        s.name && s.name.toLowerCase() === inputId.toLowerCase()
-      );
-
-      if (!userEntry) {
-        alert("Du wurdest noch nicht vom Fahrlehrer im System angelegt!");
-        return;
-      }
-
-      const [firebaseKey, studentData] = userEntry;
-
-      if (!studentData.pin) {
-        document.getElementById('first-login-notice').classList.remove('hidden');
-        document.getElementById('login-btn').classList.add('hidden');
-        document.getElementById('pin-group').classList.add('hidden');
-        return;
-      }
-
-      if (studentData.pin === pin) {
-        userRole = "student";
-        currentUser = studentData.name;
-        saveSession();
-        initApp();
-      } else {
-        alert("Falsche PIN!");
-      }
-    });
-
-    document.getElementById('set-pin-btn').addEventListener('click', () => {
-      const inputId = document.getElementById('login-id').value.trim();
-      const newPin = document.getElementById('new-pin').value.trim();
-
-      if (newPin.length !== 4 || isNaN(newPin)) {
-        alert("Die PIN muss exakt aus 4 Zahlen bestehen!");
-        return;
-      }
-
-      const userEntry = Object.entries(dbUsers).find(([id, s]) =>
-        s.name && s.name.toLowerCase() === inputId.toLowerCase()
-      );
-
-      if (userEntry) {
-        const [firebaseKey, studentData] = userEntry;
-
-        update(ref(db, `schueler/${firebaseKey}`), { pin: newPin })
-          .then(() => {
-            userRole = "student";
-            currentUser = studentData.name;
-            saveSession();
-
-            document.getElementById('first-login-notice').classList.add('hidden');
-            document.getElementById('login-btn').classList.remove('hidden');
-            document.getElementById('pin-group').classList.remove('hidden');
-
-            alert("PIN erfolgreich gespeichert!");
-            initApp();
-          });
-      }
-    });
-
-    function saveSession() {
-      localStorage.setItem('hq_current_user', currentUser);
-      localStorage.setItem('hq_user_role', userRole);
-    }
-
-    function initApp() {
-      document.getElementById('auth-section').classList.add('hidden');
-      document.getElementById('app-screen').classList.remove('hidden');
-      document.getElementById('logout-btn').classList.remove('hidden');
-      document.getElementById('user-info').innerText =
-        `${currentUser} [${userRole.toUpperCase()}]`;
-
-      if (userRole === "admin") {
-        document.getElementById('admin-panel').classList.remove('hidden');
-        loadStudentList();
-      }
-
-      renderSchedule();
-    }
-
-    document.getElementById('add-student-btn').addEventListener('click', () => {
-      const name = document.getElementById('new-student-name').value.trim();
-
-      if (!name) {
-        alert("Bitte den Namen des Fahrschülers eingeben!");
-        return;
-      }
-
-      const exists = Object.values(dbUsers).some(s =>
-        s.name && s.name.toLowerCase() === name.toLowerCase()
-      );
-
-      if (!exists) {
-        const newRef = push(ref(db, "schueler/"));
-
-        set(newRef, {
-          name: name,
-          pin: null,
-          erstellt: new Date().toISOString()
-        }).then(() => {
-          alert(`Fahrschüler '${name}' in der Datenbank angelegt! Er kann sich jetzt anmelden.`);
-          document.getElementById('new-student-name').value = "";
-        });
-      } else {
-        alert("Dieser Fahrschüler existiert bereits!");
-      }
-    });
-
-    // DSTT zurücksetzen: alte individuelle Zeiten und Eintragungen löschen.
-    // Danach wird der neue Standardplan für alle Wochentage gespeichert.
-    document.getElementById('reset-times-btn').addEventListener('click', () => {
-      if (confirm("Möchtest du alle Zeiten und Eintragungen wirklich auf die DSTT-Standardeinteilung zurücksetzen?")) {
-        Promise.all([
-          remove(ref(db, "wochenstruktur/")),
-          set(ref(db, "wochenplan/"), createDefaultWeekSchedule())
-        ])
-          .then(() => {
-            alert("Zeiten und Eintragungen wurden erfolgreich auf die DSTT-Standardwerte zurückgesetzt!");
-          })
-          .catch((err) => {
-            alert("Fehler beim Zurücksetzen: " + err.message);
-          });
-      }
-    });
-
-    function loadStudentList() {
-      const select = document.getElementById('modal-student-select');
-      select.innerHTML = "";
-
-      const studentNames = Object.values(dbUsers)
-        .map(student => student.name)
-        .filter(name => name)
-        .sort((a, b) => a.localeCompare(b, 'de', { sensitivity: 'base' }));
-
-      studentNames.forEach(name => {
-        const option = document.createElement('option');
-        option.value = name;
-        option.textContent = name;
-        select.appendChild(option);
-      });
-    }
-
-    function renderSchedule() {
-      const tabsContainer = document.getElementById('day-tabs-container');
-      tabsContainer.innerHTML = "";
-
-      DAYS.forEach(day => {
-        const tabBtn = document.createElement('button');
-        tabBtn.className = `day-tab-btn ${day === activeDay ? 'active' : ''}`;
-        tabBtn.innerText = day;
-
-        tabBtn.onclick = () => {
-          activeDay = day;
-          renderSchedule();
-        };
-
-        tabsContainer.appendChild(tabBtn);
-      });
-
-      const scheduleContainer = document.getElementById('schedule-container');
-      scheduleContainer.innerHTML = "";
-
-      const dayCol = document.createElement('div');
-      dayCol.className = 'day-column';
-
-      let freeMinutes = 0;
-      let bookedMinutes = 0;
-
-      const daySlots = getSlotsForDay(activeDay);
-
-      daySlots.forEach(slot => {
-        const slotKey = `${activeDay}_${slot.id}`;
-        const slotState = weekData[slotKey] || {
-          status: "-",
-          type: "Übungsfahrt",
-          location: ""
-        };
-
-        if (slotState.status === "frei") {
-          freeMinutes += slot.duration;
-        }
-
-        if (
-          slotState.status !== "-"
-          && slotState.status !== "frei"
-          && !slotState.status.includes("(wartet)")
-          && slotState.status !== "Theorieunterricht"
-          && slotState.status !== "Pause"
-          && slotState.status !== "Termin"
-        ) {
-          bookedMinutes += slot.duration;
-        }
-      });
-
-      const bookedColor = bookedMinutes > 495
-        ? "var(--alert-red)"
-        : "#6ba368";
-
-      let headerHtml = `
-        <span>Frei: <b style="color:var(--color-frei)">${freeMinutes}m</b></span>
-        <span>Stundenplan // ${activeDay}</span>
-        <span>Gebucht: <b style="color:${bookedColor}">${bookedMinutes}m</b></span>
-      `;
-
-      let html = `<div class="day-header">${headerHtml}</div><div class="slots-grid">`;
-
-      daySlots.forEach(slot => {
-        const slotKey = `${activeDay}_${slot.id}`;
-        const slotState = weekData[slotKey] || {
-          status: "-",
-          type: "Übungsfahrt",
-          location: ""
-        };
-
-        let displayStatus = slotState.status;
-        let isOwnBooking = false;
-
-        if (userRole === "student") {
-          if (
-            slotState.status !== "-"
-            && slotState.status !== "frei"
-            && slotState.status !== "Theorieunterricht"
-            && slotState.status !== "Pause"
-            && slotState.status !== "Termin"
-          ) {
-            const cleanStatus = slotState.status.replace(" (wartet)", "").trim();
-
-            if (cleanStatus.toLowerCase() === currentUser.toLowerCase()) {
-              isOwnBooking = true;
-              displayStatus = slotState.status;
-            } else {
-              displayStatus = "belegt";
-            }
-          }
-        }
-
-        const isFrei = displayStatus === "frei";
-        const isPause = displayStatus === "Pause";
-        const isWartet = displayStatus && displayStatus.includes("(wartet)");
-        const isTheorie = displayStatus === "Theorieunterricht";
-        const isTermin = displayStatus === "Termin";
-        const isBelegt = displayStatus === "belegt";
-        const isEmpty = displayStatus === "-";
-
-        const isGebucht =
-          !isFrei && !isPause && !isWartet && !isTheorie
-          && !isTermin && !isBelegt && !isEmpty;
-
-        const rawType = slotState.type
-          ? slotState.type.trim()
-          : "Übungsfahrt";
-
-        html += `
-          <div class="slot-card">
-            <div class="slot-left">
-              ${userRole === "admin" ? `
-                <div class="slot-time-clickable"
-                  onclick="openTimeClockModal('${activeDay}', '${slot.id}', '${slot.time}')">
-                  ${slot.time}
-                </div>
-              ` : `
-                <div class="slot-time-static">${slot.time}</div>
-              `}
-            </div>
-
-            <div class="slot-center">
-              <div class="slot-status
-                ${isFrei ? 'frei' : ''}
-                ${isGebucht ? 'gebucht' : ''}
-                ${isPause ? 'pause' : ''}
-                ${isWartet ? 'wartet' : ''}
-                ${isTheorie ? 'theorie' : ''}
-                ${isTermin ? 'termin' : ''}
-                ${isBelegt ? 'belegt' : ''}
-                ${isEmpty ? 'empty' : ''}"
-                onclick="handleStatusClick('${activeDay}', '${slot.id}', '${slotState.status}')">
-                ${displayStatus}
-              </div>
-
-              ${(userRole === "admin" || isOwnBooking) && slotState.location
-                ? `<div style="font-size:0.75rem; color:var(--highlight-yellow); text-align:center; margin-top:2px;">📍 ${slotState.location}</div>`
-                : ''}
-            </div>
-
-            <div class="slot-right">
-              <div>${slot.duration} Min.</div>
-              ${slotState.status !== "-"
-                && slotState.status !== "Theorieunterricht"
-                && slotState.status !== "Termin"
-                && (userRole === "admin" || isOwnBooking)
-                ? `
-                  <div class="slot-type ${rawType === 'Fahrprüfung' ? 'slot-type-fahrprüfung' : ''}"
-                    onclick="cycleType('${activeDay}', '${slot.id}')">
-                    ${rawType}
-                  </div>
-                `
-                : ''}
-            </div>
-          </div>
-        `;
-      });
-
-      html += `</div>`;
-
-      dayCol.innerHTML = html;
-      scheduleContainer.appendChild(dayCol);
-    }
-
+    let studentsData = {};
     let activeTimeDay = null;
     let activeTimeSlotId = null;
     let selectedStartTime = "07:00";
     let selectedEndTime = "08:30";
 
-    const TIME_OPTIONS = [];
+    const days = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 
-    for (let h = 7; h <= 23; h++) {
-      for (let m = 0; m < 60; m += 5) {
-        const hh = String(h).padStart(2, '0');
-        const mm = String(m).padStart(2, '0');
-        TIME_OPTIONS.push(`${hh}:${mm}`);
-      }
+    const defaultSchedule = [
+      { id: 1, time: "07:00 - 08:30", duration: 90 },
+      { id: 2, time: "08:30 - 10:00", duration: 90 },
+      { id: 3, time: "10:00 - 11:30", duration: 90 },
+      { id: 4, time: "11:30 - 13:00", duration: 90 },
+      { id: 5, time: "13:00 - 14:30", duration: 90 },
+      { id: 6, time: "14:30 - 16:00", duration: 90 },
+      { id: 7, time: "16:00 - 17:30", duration: 90 },
+      { id: 8, time: "17:30 - 18:00", duration: 30, status: "Pause" },
+      { id: 9, time: "18:00 - 19:30", duration: 90 },
+      { id: 10, time: "19:30 - 21:00", duration: 90 },
+      { id: 11, time: "21:00 - 22:30", duration: 90 },
+      { id: 12, time: "22:30 - 24:00", duration: 90 }
+    ];
+
+    function getSlotsForDay(day) {
+      return window.customSchedules && window.customSchedules[day]
+        ? window.customSchedules[day]
+        : defaultSchedule.map(slot => ({ ...slot }));
     }
 
-    // 24:00 als auswählbare Endzeit ergänzen.
-    TIME_OPTIONS.push("24:00");
+    window.customSchedules = {};
 
-    window.openTimeClockModal = (day, slotId, currentTimeRange) => {
-      if (userRole !== "admin") return;
+    function flexCalculateDuration(timeRange) {
+      const parts = timeRange.split(" - ");
+      if (parts.length !== 2) return null;
 
+      const [startHour, startMin] = parts[0].split(":").map(Number);
+      const [endHour, endMin] = parts[1].split(":").map(Number);
+
+      const start = startHour * 60 + startMin;
+      let end = endHour * 60 + endMin;
+
+      if (parts[1] === "24:00") end = 24 * 60;
+
+      return end - start;
+    }
+
+    function getStatusClass(status) {
+      if (!status || status === "-") return "empty";
+      if (status === "frei") return "frei";
+      if (status === "Pause") return "pause";
+      if (status === "Theorieunterricht") return "theorie";
+      if (status === "Termin") return "termin";
+      if (status.includes("(wartet)")) return "wartet";
+      if (status === "belegt") return "belegt";
+      return "gebucht";
+    }
+
+    function renderDayTabs() {
+      const container = document.getElementById('day-tabs');
+      container.innerHTML = "";
+
+      days.forEach(day => {
+        const btn = document.createElement('button');
+        btn.className = `day-tab-btn ${day === activeDay ? 'active' : ''}`;
+        btn.innerText = day;
+        btn.onclick = () => {
+          activeDay = day;
+          renderDayTabs();
+          renderSchedule();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderSchedule() {
+      const slotsGrid = document.getElementById('slots-grid');
+      const dayTitle = document.getElementById('active-day-title');
+      const summary = document.getElementById('day-summary');
+
+      dayTitle.innerText = activeDay;
+      slotsGrid.innerHTML = "";
+
+      const daySlots = getSlotsForDay(activeDay);
+
+      daySlots.forEach(slot => {
+        const slotKey = `${activeDay}_${slot.id}`;
+        const data = weekData[slotKey] || {};
+        const status = data.status || slot.status || "-";
+        const statusClass = getStatusClass(status);
+
+        const card = document.createElement('div');
+        card.className = 'slot-card';
+
+        const left = document.createElement('div');
+        left.className = 'slot-left';
+
+        const time = document.createElement('button');
+        time.className = userRole === "admin"
+          ? 'slot-time-clickable'
+          : 'slot-time-static';
+        time.innerText = slot.time;
+
+        if (userRole === "admin") {
+          time.onclick = () => openTimeEditor(activeDay, slot.id);
+        }
+
+        left.appendChild(time);
+
+        const center = document.createElement('div');
+        center.className = 'slot-center';
+
+        const statusBtn = document.createElement('button');
+        statusBtn.className = `slot-status ${statusClass}`;
+        statusBtn.innerText = status;
+        statusBtn.onclick = () => handleStatusClick(activeDay, slot.id, status);
+
+        center.appendChild(statusBtn);
+
+        if (userRole === "admin") {
+          const type = document.createElement('div');
+          type.className = 'slot-type';
+          if (data.type === "Fahrprüfung") {
+            type.classList.add('slot-type-fahrprüfung');
+          }
+          type.innerText = data.type || "Übungsfahrt";
+          type.onclick = () => cycleType(activeDay, slot.id);
+          center.appendChild(type);
+        }
+
+        const right = document.createElement('div');
+        right.className = 'slot-right';
+
+        if (data.location) {
+          const location = document.createElement('span');
+          location.innerText = data.location;
+          right.appendChild(location);
+        }
+
+        if (data.status && data.status.includes("(wartet)")) {
+          const waiting = document.createElement('span');
+          waiting.innerText = "Anfrage";
+          right.appendChild(waiting);
+        }
+
+        card.appendChild(left);
+        card.appendChild(center);
+        card.appendChild(right);
+        slotsGrid.appendChild(card);
+      });
+
+      const freeCount = daySlots.filter(slot => {
+        const key = `${activeDay}_${slot.id}`;
+        const status = weekData[key]?.status || slot.status || "-";
+        return status === "frei";
+      }).length;
+
+      summary.innerText = `${freeCount} FREIE SLOTS`;
+    }
+
+    function setupFirebaseListeners() {
+      onValue(ref(db, 'wochenplan'), snapshot => {
+        weekData = snapshot.val() || {};
+        renderSchedule();
+      });
+
+      onValue(ref(db, 'wochenstruktur'), snapshot => {
+        const data = snapshot.val() || {};
+        window.customSchedules = {};
+
+        days.forEach(day => {
+          if (data[`ZEITEN_${day}`]) {
+            window.customSchedules[day] = data[`ZEITEN_${day}`];
+          }
+        });
+
+        renderSchedule();
+      });
+
+      onValue(ref(db, 'fahrschueler'), snapshot => {
+        studentsData = snapshot.val() || {};
+        renderAdminStudentList();
+        updateStudentSelect();
+      });
+    }
+
+    function renderAdminStudentList() {
+      const container = document.getElementById('admin-student-list');
+      container.innerHTML = "";
+
+      Object.entries(studentsData).forEach(([key, student]) => {
+        const row = document.createElement('div');
+        row.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #333";
+
+        const name = document.createElement('span');
+        name.innerText = student.name;
+
+        const del = document.createElement('button');
+        del.className = 'btn-mil btn-alert';
+        del.innerText = 'Löschen';
+        del.onclick = () => {
+          if (confirm(`Fahrschüler ${student.name} wirklich löschen?`)) {
+            remove(ref(db, `fahrschueler/${key}`));
+          }
+        };
+
+        row.appendChild(name);
+        row.appendChild(del);
+        container.appendChild(row);
+      });
+    }
+
+    function updateStudentSelect() {
+      const select = document.getElementById('modal-student-select');
+      select.innerHTML = '<option value="">-- Bitte wählen --</option>';
+
+      Object.values(studentsData).forEach(student => {
+        const option = document.createElement('option');
+        option.value = student.name;
+        option.innerText = student.name;
+        select.appendChild(option);
+      });
+    }
+
+    document.getElementById('login-btn').onclick = async () => {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const error = document.getElementById('login-error');
+
+      error.innerText = "";
+
+      if (!username || !password) {
+        error.innerText = "Bitte Benutzername und PIN eingeben.";
+        return;
+      }
+
+      if (username.toLowerCase() === "admin" && password === "1234") {
+        userRole = "admin";
+        currentUser = "Admin";
+        localStorage.setItem('hq_current_user', currentUser);
+        localStorage.setItem('hq_user_role', userRole);
+        showApp();
+        return;
+      }
+
+      const student = Object.values(studentsData).find(s =>
+        s.name.toLowerCase() === username.toLowerCase() && s.pin === password
+      );
+
+      if (student) {
+        userRole = "student";
+        currentUser = student.name;
+        localStorage.setItem('hq_current_user', currentUser);
+        localStorage.setItem('hq_user_role', userRole);
+        showApp();
+      } else {
+        error.innerText = "Benutzername oder PIN falsch.";
+      }
+    };
+
+    function showApp() {
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('app-section').classList.remove('hidden');
+      document.getElementById('logout-btn').classList.remove('hidden');
+
+      if (userRole === "admin") {
+        document.getElementById('admin-panel').classList.remove('hidden');
+      }
+
+      document.getElementById('user-info').innerText = `STATUS: ANGEMELDET ALS ${currentUser}`;
+      renderDayTabs();
+      renderSchedule();
+    }
+
+    document.getElementById('admin-add-student-btn').onclick = () => {
+      const name = document.getElementById('admin-new-student').value.trim();
+      const pin = document.getElementById('admin-new-pin').value.trim();
+
+      if (!name || !pin) {
+        alert("Bitte Name und PIN eingeben!");
+        return;
+      }
+
+      const key = name.toLowerCase().replace(/[^a-z0-9]/g, "_");
+
+      set(ref(db, `fahrschueler/${key}`), {
+        name,
+        pin
+      }).then(() => {
+        document.getElementById('admin-new-student').value = "";
+        document.getElementById('admin-new-pin').value = "";
+      }).catch(err => {
+        alert("Fehler beim Anlegen: " + err.message);
+      });
+    };
+
+    let activeTimeDay = null;
+    let activeTimeSlotId = null;
+
+    function openTimeEditor(day, slotId) {
       activeTimeDay = day;
       activeTimeSlotId = slotId;
 
-      const parts = currentTimeRange.split('-').map(s => s.trim());
+      const slot = getSlotsForDay(day).find(s => s.id === slotId);
+      if (!slot) return;
 
-      selectedStartTime = parts[0] || "07:00";
-      selectedEndTime = parts[1] || "08:30";
+      const [start, end] = slot.time.split(" - ");
+      selectedStartTime = start;
+      selectedEndTime = end;
 
-      document.getElementById('time-clock-subtitle').innerText =
-        `${day} // Slot ${slotId.toUpperCase()}`;
-
-      buildTimeSelectors();
+      buildTimeOptions();
       document.getElementById('time-clock-modal').style.display = 'flex';
-    };
+    }
 
-    function buildTimeSelectors() {
+    function buildTimeOptions() {
       const startBox = document.getElementById('start-time-scroll');
       const endBox = document.getElementById('end-time-scroll');
 
       startBox.innerHTML = "";
       endBox.innerHTML = "";
 
-      TIME_OPTIONS.forEach(time => {
+      const times = [];
+
+      for (let h = 7; h <= 24; h++) {
+        for (let m = 0; m < 60; m += 15) {
+          if (h === 24 && m > 0) continue;
+          times.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
+        }
+      }
+
+      times.forEach(time => {
         const btnStart = document.createElement('button');
         btnStart.className = `time-option-btn ${time === selectedStartTime ? 'selected' : ''}`;
         btnStart.innerText = time;
