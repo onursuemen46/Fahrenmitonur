@@ -7,18 +7,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Teko:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0f130f;
-      --panel-bg: #182017;
-      --panel-border: #334231;
-      --accent-green: #4d6645;
-      --highlight-yellow: #cfa144;
+      --bg-dark: #101010;
+      --panel-bg: #1c1c1c;
+      --panel-border: #3a3a3a;
+      --accent-green: #f39a32;
+      --highlight-yellow: #ffad42;
       --alert-red: #ff3333;
-      --text-main: #d3dad1;
-      --text-dim: #738370;
-      --slot-bg: #101510;
-      --color-frei: #cfa144;
-      --color-gebucht: #4d6645;
-      --color-pause: #5B7036;
+      --text-main: #e6e6e6;
+      --text-dim: #a0a0a0;
+      --slot-bg: #141414;
+      --color-frei: #ffad42;
+      --color-gebucht: #f39a32;
+      --color-pause: #66513d;
       --color-theorie: #FF5252;
       --color-termin: #3498DB;
       --color-empty: #444444;
@@ -100,7 +100,7 @@
     .form-group input, .form-group select {
       width: 100%;
       padding: 10px;
-      background: #090c09;
+      background: #111111;
       border: 1px solid var(--panel-border);
       color: var(--text-main);
       font-family: 'Share Tech Mono', monospace;
@@ -189,7 +189,7 @@
       font-size: 1.2rem;
       color: var(--highlight-yellow);
       letter-spacing: 1px;
-      background: #090c09;
+      background: #111111;
       border: 1px dashed var(--panel-border);
       padding: 2px 6px;
       text-align: center;
@@ -199,7 +199,7 @@
 
     .slot-time-clickable:hover {
       border-color: var(--highlight-yellow);
-      background: rgba(207, 161, 68, 0.1);
+      background: rgba(243, 154, 50, 0.12);
     }
 
     .slot-time-static {
@@ -359,7 +359,7 @@
     }
 
     .time-scroll-box {
-      background: #090c09;
+      background: #111111;
       border: 1px solid var(--panel-border);
       height: 160px;
       overflow-y: auto;
@@ -396,7 +396,7 @@
 
     .chip-btn {
       flex: 1;
-      background: #090c09;
+      background: #111111;
       border: 1px solid var(--panel-border);
       color: var(--text-main);
       padding: 6px;
@@ -907,7 +907,7 @@
 
       const bookedColor = bookedMinutes > 495
         ? "var(--alert-red)"
-        : "#6ba368";
+        : "#f39a32";
 
       let headerHtml = `
         <span>Frei: <b style="color:var(--color-frei)">${freeMinutes}m</b></span>
@@ -1077,6 +1077,11 @@
         const btnEnd = document.createElement('button');
         btnEnd.className = `time-option-btn ${time === selectedEndTime ? 'selected' : ''}`;
         btnEnd.innerText = time;
+
+        btnEnd.onclick = () => {
+          selectedEndTime = time;
+          highlightSelectedTimes();
+        };
 
         btnEnd.onclick = () => {
           selectedEndTime = time;
