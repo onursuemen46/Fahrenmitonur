@@ -472,7 +472,12 @@
             <input type="text" id="new-student-name" placeholder="Name des Fahrschülers" style="flex:1;min-width:160px;padding:8px;background:#000;color:#fff;border:1px solid var(--panel-border);">
             <button id="add-student-btn" class="btn-mil">+ Hinzufügen</button>
           </div>
-          <div id="student-management-list" style="display:grid;gap:7px;"></div>
+          <div style="margin-top:10px;display:grid;gap:8px;">
+            <select id="student-management-select" style="width:100%;padding:10px;background:#000;color:var(--text-main);border:1px solid var(--highlight-yellow);font-family:inherit;">
+              <option value="">Fahrschüler auswählen ...</option>
+            </select>
+            <div id="student-management-actions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+          </div>
         </section>
         <section style="border:1px solid var(--panel-border);padding:12px;background:#141414;">
           <h3>ABHOLORTE VERWALTEN</h3>
@@ -840,32 +845,46 @@
     });
 
     function renderStudentManagement() {
-      const container = document.getElementById('student-management-list');
-      if (!container) return;
-      container.innerHTML = "";
+      const select = document.getElementById('student-management-select');
+      const actions = document.getElementById('student-management-actions');
+      if (!select || !actions) return;
+
+      const previousSelection = select.value;
       const students = Object.entries(dbUsers).filter(([, student]) => student && student.name)
         .sort((a, b) => a[1].name.localeCompare(b[1].name, 'de', { sensitivity: 'base' }));
+
+      select.innerHTML = '<option value="">Fahrschüler auswählen ...</option>';
+      students.forEach(([key, student]) => {
+        const option = document.createElement('option');
+        option.value = key;
+        option.textContent = student.name;
+        select.appendChild(option);
+      });
+
       if (!students.length) {
-        container.textContent = "Noch keine Fahrschüler angelegt.";
+        select.innerHTML = '<option value="">Noch keine Fahrschüler angelegt</option>';
+        actions.innerHTML = '';
         return;
       }
-      students.forEach(([key, student]) => {
-        const row = document.createElement('div');
-        row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--panel-border);padding:7px 0;";
-        const name = document.createElement('span');
-        name.textContent = student.name;
-        name.style.flex = "1";
+
+      if (students.some(([key]) => key === previousSelection)) select.value = previousSelection;
+      actions.innerHTML = '';
+      select.onchange = () => showStudentManagementActions(select.value);
+      showStudentManagementActions(select.value);
+
+      function showStudentManagementActions(studentKey) {
+        actions.innerHTML = '';
+        if (!studentKey || !dbUsers[studentKey]) return;
         const edit = document.createElement('button');
-        edit.className = "btn-mil";
-        edit.textContent = "Bearbeiten";
-        edit.addEventListener('click', () => editStudent(key));
+        edit.className = 'btn-mil';
+        edit.textContent = 'Bearbeiten';
+        edit.addEventListener('click', () => editStudent(studentKey));
         const del = document.createElement('button');
-        del.className = "btn-mil btn-alert";
-        del.textContent = "Löschen";
-        del.addEventListener('click', () => deleteStudent(key));
-        row.append(name, edit, del);
-        container.appendChild(row);
-      });
+        del.className = 'btn-mil btn-alert';
+        del.textContent = 'Löschen';
+        del.addEventListener('click', () => deleteStudent(studentKey));
+        actions.append(edit, del);
+      }
     }
 
     async function editStudent(studentKey) {
