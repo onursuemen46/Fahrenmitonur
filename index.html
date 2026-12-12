@@ -485,7 +485,12 @@
             <input type="text" id="new-location-name" placeholder="Neuer Abholort" style="flex:1;min-width:160px;padding:8px;background:#000;color:#fff;border:1px solid var(--panel-border);">
             <button id="add-location-btn" class="btn-mil">+ Hinzufügen</button>
           </div>
-          <div id="location-management-list" style="display:grid;gap:7px;"></div>
+          <div style="margin-top:10px;display:grid;gap:8px;">
+            <select id="location-management-select" style="width:100%;padding:10px;background:#000;color:var(--text-main);border:1px solid var(--highlight-yellow);font-family:inherit;">
+              <option value="">Abholort auswählen ...</option>
+            </select>
+            <div id="location-management-actions" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+          </div>
         </section>
       </div>
       <div style="margin-top:15px;">
@@ -710,7 +715,7 @@
 
     onValue(ref(db, "einstellungen/abholorte"), (snapshot) => {
       const savedLocations = snapshot.val();
-      if (Array.isArray(savedLocations) && savedLocations.length) {
+      if (Array.isArray(savedLocations)) {
         pickupLocations = savedLocations.filter(value => typeof value === "string" && value.trim());
       } else {
         pickupLocations = [...DEFAULT_PICKUP_LOCATIONS];
@@ -955,30 +960,50 @@
     }
 
     function renderLocationManagement() {
-      const container = document.getElementById('location-management-list');
-      if (!container) return;
-      container.innerHTML = "";
+      const select = document.getElementById('location-management-select');
+      const actions = document.getElementById('location-management-actions');
+      if (!select || !actions) return;
+
+      const previousSelection = select.value;
+      select.innerHTML = '<option value="">Abholort auswählen ...</option>';
+
+      pickupLocations.forEach((location, index) => {
+        const option = document.createElement('option');
+        option.value = String(index);
+        option.textContent = location;
+        select.appendChild(option);
+      });
+
       if (!pickupLocations.length) {
-        container.textContent = "Noch keine Abholorte angelegt.";
+        select.innerHTML = '<option value="">Noch keine Abholorte angelegt</option>';
+        actions.innerHTML = '';
         return;
       }
-      pickupLocations.forEach((location, index) => {
-        const row = document.createElement('div');
-        row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--panel-border);padding:7px 0;";
-        const name = document.createElement('span');
-        name.textContent = location;
-        name.style.flex = "1";
+
+      if (previousSelection !== '' && Number(previousSelection) < pickupLocations.length) {
+        select.value = previousSelection;
+      }
+
+      function showLocationManagementActions() {
+        actions.innerHTML = '';
+        const index = Number(select.value);
+        if (select.value === '' || !Number.isInteger(index) || !pickupLocations[index]) return;
+
         const edit = document.createElement('button');
-        edit.className = "btn-mil";
-        edit.textContent = "Bearbeiten";
+        edit.className = 'btn-mil';
+        edit.textContent = 'Bearbeiten';
         edit.addEventListener('click', () => editPickupLocation(index));
+
         const del = document.createElement('button');
-        del.className = "btn-mil btn-alert";
-        del.textContent = "Löschen";
+        del.className = 'btn-mil btn-alert';
+        del.textContent = 'Löschen';
         del.addEventListener('click', () => deletePickupLocation(index));
-        row.append(name, edit, del);
-        container.appendChild(row);
-      });
+
+        actions.append(edit, del);
+      }
+
+      select.onchange = showLocationManagementActions;
+      showLocationManagementActions();
     }
 
     document.getElementById('add-location-btn').addEventListener('click', async () => {
@@ -989,8 +1014,11 @@
         return alert("Dieser Abholort existiert bereits.");
       }
       try {
-        pickupLocations = [...pickupLocations, name];
-        await set(ref(db, "einstellungen/abholorte"), pickupLocations);
+        const updatedLocations = [...pickupLocations, name];
+        await set(ref(db, "einstellungen/abholorte"), updatedLocations);
+        pickupLocations = updatedLocations;
+        renderPickupLocationSelect();
+        renderLocationManagement();
         input.value = "";
       } catch (err) {
         alert("Fehler beim Speichern des Abholorts: " + err.message);
@@ -1014,6 +1042,9 @@
           if (slot && slot.location === oldName) changes[`${slotKey}/location`] = newName;
         });
         await set(ref(db, "einstellungen/abholorte"), updatedLocations);
+        pickupLocations = updatedLocations;
+        renderPickupLocationSelect();
+        renderLocationManagement();
         if (Object.keys(changes).length) await update(ref(db, "wochenplan/"), changes);
       } catch (err) {
         alert("Fehler beim Bearbeiten des Abholorts: " + err.message);
@@ -1030,6 +1061,9 @@
           if (slot && slot.location === name) changes[`${slotKey}/location`] = "";
         });
         await set(ref(db, "einstellungen/abholorte"), updatedLocations);
+        pickupLocations = updatedLocations;
+        renderPickupLocationSelect();
+        renderLocationManagement();
         if (Object.keys(changes).length) await update(ref(db, "wochenplan/"), changes);
       } catch (err) {
         alert("Fehler beim Löschen des Abholorts: " + err.message);
@@ -1295,6 +1329,11 @@
         const btnEnd = document.createElement('button');
         btnEnd.className = `time-option-btn ${time === selectedEndTime ? 'selected' : ''}`;
         btnEnd.innerText = time;
+
+        btnEnd.onclick = () => {
+          selectedEndTime = time;
+          highlightSelectedTimes();
+        };
 
         btnEnd.onclick = () => {
           selectedEndTime = time;
