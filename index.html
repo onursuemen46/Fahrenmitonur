@@ -464,7 +464,7 @@
       <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
         <input type="text" id="new-student-name" placeholder="Name des neuen Fahrschülers" style="flex: 1; min-width: 200px; padding: 8px; background: #000; color: #fff; border: 1px solid var(--panel-border);">
         <button id="add-student-btn" class="btn-mil">+ Fahrschüler anlegen</button>
-        <button id="reset-times-btn" class="btn-mil btn-alert">Zeiten auf DSTT zurücksetzen</button>
+        <button id="reset-times-btn" class="btn-mil btn-alert">Plan Zurücksetzen</button>
       </div>
     </div>
 
@@ -1077,11 +1077,6 @@
         const btnEnd = document.createElement('button');
         btnEnd.className = `time-option-btn ${time === selectedEndTime ? 'selected' : ''}`;
         btnEnd.innerText = time;
-
-        btnEnd.onclick = () => {
-          selectedEndTime = time;
-          highlightSelectedTimes();
-        };
 
         btnEnd.onclick = () => {
           selectedEndTime = time;
