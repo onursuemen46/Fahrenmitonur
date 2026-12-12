@@ -462,8 +462,28 @@
     <div id="admin-panel" class="admin-panel hidden">
       <h3>COMMANDER PANEL (FAHRLEHRER)</h3>
       <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
-        <input type="text" id="new-student-name" placeholder="Name des neuen Fahrschülers" style="flex: 1; min-width: 200px; padding: 8px; background: #000; color: #fff; border: 1px solid var(--panel-border);">
-        <button id="add-student-btn" class="btn-mil">+ Fahrschüler anlegen</button>
+        <span style="color:var(--text-dim);font-size:0.85rem;">Verwalte Fahrschüler und Abholorte direkt hier.</span>
+      </div>
+
+      <div class="admin-management-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px;margin-top:18px;">
+        <section style="border:1px solid var(--panel-border);padding:12px;background:#141414;">
+          <h3>FAHRSCHÜLER VERWALTEN</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+            <input type="text" id="new-student-name" placeholder="Name des Fahrschülers" style="flex:1;min-width:160px;padding:8px;background:#000;color:#fff;border:1px solid var(--panel-border);">
+            <button id="add-student-btn" class="btn-mil">+ Hinzufügen</button>
+          </div>
+          <div id="student-management-list" style="display:grid;gap:7px;"></div>
+        </section>
+        <section style="border:1px solid var(--panel-border);padding:12px;background:#141414;">
+          <h3>ABHOLORTE VERWALTEN</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+            <input type="text" id="new-location-name" placeholder="Neuer Abholort" style="flex:1;min-width:160px;padding:8px;background:#000;color:#fff;border:1px solid var(--panel-border);">
+            <button id="add-location-btn" class="btn-mil">+ Hinzufügen</button>
+          </div>
+          <div id="location-management-list" style="display:grid;gap:7px;"></div>
+        </section>
+      </div>
+      <div style="margin-top:15px;">
         <button id="reset-times-btn" class="btn-mil btn-alert">Plan Zurücksetzen</button>
       </div>
     </div>
@@ -497,20 +517,7 @@
 
       <div class="form-group">
         <label>ABHOLORT WÄHLEN</label>
-        <select id="modal-location-select">
-          <option value="Biedenkopf, Fahrschule">Biedenkopf, Fahrschule</option>
-          <option value="Biedenkopf, Bahnhof">Biedenkopf, Bahnhof</option>
-          <option value="Biedenkopf, Wissenscampus">Biedenkopf, Wissenscampus</option>
-          <option value="Biedenkopf, Marktplatz">Biedenkopf, Marktplatz</option>
-          <option value="Biedenkopf, Kaufland">Biedenkopf, Kaufland</option>
-          <option value="Friedensdorf, Fahrschule">Friedensdorf, Fahrschule</option>
-          <option value="Dautphe, Fuhrpark Netsch">Dautphe, Fuhrpark Netsch</option>
-          <option value="Dautphe, REWE">Dautphe, REWE</option>
-          <option value="LTS Schule">LTS Schule</option>
-          <option value="BSB">BSB</option>
-          <option value="Arbeitsort">Arbeitsort</option>
-          <option value="Zuhause">Zuhause</option>
-        </select>
+        <select id="modal-location-select"></select>
       </div>
 
       <div class="modal-actions">
@@ -636,6 +643,12 @@
     let dbUsers = {};
     let weekData = {};
     let customTimeSlots = {};
+    const DEFAULT_PICKUP_LOCATIONS = [
+      "Biedenkopf, Fahrschule", "Biedenkopf, Bahnhof", "Biedenkopf, Wissenscampus",
+      "Biedenkopf, Marktplatz", "Biedenkopf, Kaufland", "Friedensdorf, Fahrschule",
+      "Dautphe, Fuhrpark Netsch", "Dautphe, REWE", "LTS Schule", "BSB", "Arbeitsort", "Zuhause"
+    ];
+    let pickupLocations = [...DEFAULT_PICKUP_LOCATIONS];
 
     function getSlotsForDay(day) {
       if (customTimeSlots && customTimeSlots[`ZEITEN_${day}`]) {
@@ -688,6 +701,22 @@
     onValue(ref(db, "wochenstruktur/"), (snapshot) => {
       customTimeSlots = snapshot.val() || {};
       if (currentUser) renderSchedule();
+    });
+
+    onValue(ref(db, "einstellungen/abholorte"), (snapshot) => {
+      const savedLocations = snapshot.val();
+      if (Array.isArray(savedLocations) && savedLocations.length) {
+        pickupLocations = savedLocations.filter(value => typeof value === "string" && value.trim());
+      } else {
+        pickupLocations = [...DEFAULT_PICKUP_LOCATIONS];
+        if (savedLocations === null) {
+          set(ref(db, "einstellungen/abholorte"), pickupLocations).catch(err =>
+            console.error("Abholorte konnten nicht initialisiert werden:", err)
+          );
+        }
+      }
+      renderPickupLocationSelect();
+      if (userRole === "admin") renderLocationManagement();
     });
 
     if (currentUser && userRole) {
@@ -786,38 +815,207 @@
       if (userRole === "admin") {
         document.getElementById('admin-panel').classList.remove('hidden');
         loadStudentList();
+        renderStudentManagement();
+        renderLocationManagement();
       }
 
       renderSchedule();
     }
 
-    document.getElementById('add-student-btn').addEventListener('click', () => {
+    document.getElementById('add-student-btn').addEventListener('click', async () => {
       const name = document.getElementById('new-student-name').value.trim();
-
-      if (!name) {
-        alert("Bitte den Namen des Fahrschülers eingeben!");
-        return;
-      }
-
-      const exists = Object.values(dbUsers).some(s =>
-        s.name && s.name.toLowerCase() === name.toLowerCase()
+      if (!name) return alert("Bitte den Namen des Fahrschülers eingeben!");
+      const exists = Object.values(dbUsers).some(student =>
+        student.name && student.name.toLowerCase() === name.toLowerCase()
       );
-
-      if (!exists) {
+      if (exists) return alert("Dieser Fahrschüler existiert bereits!");
+      try {
         const newRef = push(ref(db, "schueler/"));
-
-        set(newRef, {
-          name: name,
-          pin: null,
-          erstellt: new Date().toISOString()
-        }).then(() => {
-          alert(`Fahrschüler '${name}' in der Datenbank angelegt! Er kann sich jetzt anmelden.`);
-          document.getElementById('new-student-name').value = "";
-        });
-      } else {
-        alert("Dieser Fahrschüler existiert bereits!");
+        await set(newRef, { name, pin: null, erstellt: new Date().toISOString() });
+        document.getElementById('new-student-name').value = "";
+        alert(`Fahrschüler '${name}' wurde angelegt. Bei der ersten Anmeldung kann er seine eigene PIN vergeben.`);
+      } catch (err) {
+        alert("Fehler beim Anlegen: " + err.message);
       }
     });
+
+    function renderStudentManagement() {
+      const container = document.getElementById('student-management-list');
+      if (!container) return;
+      container.innerHTML = "";
+      const students = Object.entries(dbUsers).filter(([, student]) => student && student.name)
+        .sort((a, b) => a[1].name.localeCompare(b[1].name, 'de', { sensitivity: 'base' }));
+      if (!students.length) {
+        container.textContent = "Noch keine Fahrschüler angelegt.";
+        return;
+      }
+      students.forEach(([key, student]) => {
+        const row = document.createElement('div');
+        row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--panel-border);padding:7px 0;";
+        const name = document.createElement('span');
+        name.textContent = student.name;
+        name.style.flex = "1";
+        const edit = document.createElement('button');
+        edit.className = "btn-mil";
+        edit.textContent = "Bearbeiten";
+        edit.addEventListener('click', () => editStudent(key));
+        const del = document.createElement('button');
+        del.className = "btn-mil btn-alert";
+        del.textContent = "Löschen";
+        del.addEventListener('click', () => deleteStudent(key));
+        row.append(name, edit, del);
+        container.appendChild(row);
+      });
+    }
+
+    async function editStudent(studentKey) {
+      const student = dbUsers[studentKey];
+      if (!student) return;
+      const oldName = student.name;
+      const newName = prompt("Neuen Namen für den Fahrschüler eingeben:", oldName);
+      if (newName === null) return;
+      const cleanName = newName.trim();
+      if (!cleanName) return alert("Der Name darf nicht leer sein.");
+      const duplicate = Object.entries(dbUsers).some(([key, item]) =>
+        key !== studentKey && item.name && item.name.toLowerCase() === cleanName.toLowerCase()
+      );
+      if (duplicate) return alert("Ein Fahrschüler mit diesem Namen existiert bereits.");
+      try {
+        const changes = {};
+        Object.entries(weekData).forEach(([slotKey, slot]) => {
+          if (!slot || typeof slot.status !== "string") return;
+          if (slot.status === oldName) changes[`${slotKey}/status`] = cleanName;
+          else if (slot.status === `${oldName} (wartet)`) changes[`${slotKey}/status`] = `${cleanName} (wartet)`;
+        });
+        await update(ref(db, `schueler/${studentKey}`), { name: cleanName });
+        if (Object.keys(changes).length) await update(ref(db, "wochenplan/"), changes);
+        if (userRole === "student" && currentUser === oldName) {
+          currentUser = cleanName;
+          saveSession();
+          document.getElementById('user-info').innerText = `${currentUser} [${userRole.toUpperCase()}]`;
+        }
+        alert("Fahrschüler wurde umbenannt.");
+      } catch (err) {
+        alert("Fehler beim Bearbeiten: " + err.message);
+      }
+    }
+
+    async function deleteStudent(studentKey) {
+      const student = dbUsers[studentKey];
+      if (!student) return;
+      if (!confirm(`Fahrschüler '${student.name}' wirklich löschen? Seine Fahrstunden im Wochenplan werden freigegeben.`)) return;
+      try {
+        const changes = {};
+        Object.entries(weekData).forEach(([slotKey, slot]) => {
+          if (!slot || typeof slot.status !== "string") return;
+          if (slot.status === student.name || slot.status === `${student.name} (wartet)`) {
+            changes[`${slotKey}/status`] = "-";
+            changes[`${slotKey}/location`] = "";
+          }
+        });
+        await remove(ref(db, `schueler/${studentKey}`));
+        if (Object.keys(changes).length) await update(ref(db, "wochenplan/"), changes);
+        alert("Fahrschüler wurde gelöscht.");
+      } catch (err) {
+        alert("Fehler beim Löschen: " + err.message);
+      }
+    }
+
+    function renderPickupLocationSelect() {
+      const select = document.getElementById('modal-location-select');
+      if (!select) return;
+      const previous = select.value;
+      select.innerHTML = "";
+      pickupLocations.forEach(location => {
+        const option = document.createElement('option');
+        option.value = location;
+        option.textContent = location;
+        select.appendChild(option);
+      });
+      if (previous && pickupLocations.includes(previous)) select.value = previous;
+    }
+
+    function renderLocationManagement() {
+      const container = document.getElementById('location-management-list');
+      if (!container) return;
+      container.innerHTML = "";
+      if (!pickupLocations.length) {
+        container.textContent = "Noch keine Abholorte angelegt.";
+        return;
+      }
+      pickupLocations.forEach((location, index) => {
+        const row = document.createElement('div');
+        row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--panel-border);padding:7px 0;";
+        const name = document.createElement('span');
+        name.textContent = location;
+        name.style.flex = "1";
+        const edit = document.createElement('button');
+        edit.className = "btn-mil";
+        edit.textContent = "Bearbeiten";
+        edit.addEventListener('click', () => editPickupLocation(index));
+        const del = document.createElement('button');
+        del.className = "btn-mil btn-alert";
+        del.textContent = "Löschen";
+        del.addEventListener('click', () => deletePickupLocation(index));
+        row.append(name, edit, del);
+        container.appendChild(row);
+      });
+    }
+
+    document.getElementById('add-location-btn').addEventListener('click', async () => {
+      const input = document.getElementById('new-location-name');
+      const name = input.value.trim();
+      if (!name) return alert("Bitte einen Abholort eingeben.");
+      if (pickupLocations.some(item => item.toLowerCase() === name.toLowerCase())) {
+        return alert("Dieser Abholort existiert bereits.");
+      }
+      try {
+        pickupLocations = [...pickupLocations, name];
+        await set(ref(db, "einstellungen/abholorte"), pickupLocations);
+        input.value = "";
+      } catch (err) {
+        alert("Fehler beim Speichern des Abholorts: " + err.message);
+      }
+    });
+
+    async function editPickupLocation(index) {
+      const oldName = pickupLocations[index];
+      const answer = prompt("Neuen Namen für den Abholort eingeben:", oldName);
+      if (answer === null) return;
+      const newName = answer.trim();
+      if (!newName) return alert("Der Abholort darf nicht leer sein.");
+      if (pickupLocations.some((item, i) => i !== index && item.toLowerCase() === newName.toLowerCase())) {
+        return alert("Dieser Abholort existiert bereits.");
+      }
+      try {
+        const updatedLocations = [...pickupLocations];
+        updatedLocations[index] = newName;
+        const changes = {};
+        Object.entries(weekData).forEach(([slotKey, slot]) => {
+          if (slot && slot.location === oldName) changes[`${slotKey}/location`] = newName;
+        });
+        await set(ref(db, "einstellungen/abholorte"), updatedLocations);
+        if (Object.keys(changes).length) await update(ref(db, "wochenplan/"), changes);
+      } catch (err) {
+        alert("Fehler beim Bearbeiten des Abholorts: " + err.message);
+      }
+    }
+
+    async function deletePickupLocation(index) {
+      const name = pickupLocations[index];
+      if (!confirm(`Abholort '${name}' wirklich löschen? Bereits eingetragene Buchungen verlieren diesen Abholort.`)) return;
+      try {
+        const updatedLocations = pickupLocations.filter((_, i) => i !== index);
+        const changes = {};
+        Object.entries(weekData).forEach(([slotKey, slot]) => {
+          if (slot && slot.location === name) changes[`${slotKey}/location`] = "";
+        });
+        await set(ref(db, "einstellungen/abholorte"), updatedLocations);
+        if (Object.keys(changes).length) await update(ref(db, "wochenplan/"), changes);
+      } catch (err) {
+        alert("Fehler beim Löschen des Abholorts: " + err.message);
+      }
+    }
 
     // DSTT zurücksetzen: alte individuelle Zeiten und Eintragungen löschen.
     // Danach wird der neue Standardplan für alle Wochentage gespeichert.
@@ -851,6 +1049,7 @@
         option.textContent = name;
         select.appendChild(option);
       });
+      renderStudentManagement();
     }
 
     function renderSchedule() {
@@ -1238,6 +1437,7 @@
       const studentSelect = document.getElementById('modal-student-select');
       const lessonTypeSelect = document.getElementById('modal-lesson-type-select');
       const locationSelect = document.getElementById('modal-location-select');
+      renderPickupLocationSelect();
 
       if (slotState.status && slotState.status.includes("(wartet)")) {
         studentSelect.value = slotState.status.replace(" (wartet)", "").trim();
