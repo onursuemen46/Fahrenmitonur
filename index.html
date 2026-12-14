@@ -7,64 +7,391 @@
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Teko:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root {
---bg-dark:#101010;--panel-bg:#1c1c1c;--panel-border:#3a3a3a;
---accent-green:#f39a32;--highlight-yellow:#ffad42;--alert-red:#ff3333;
---text-main:#e6e6e6;--text-dim:#a0a0a0;--slot-bg:#141414;
---color-frei:#ffad42;--color-gebucht:#f39a32;--color-pause:#66513d;
---color-theorie:#FF5252;--color-termin:#3498DB;--color-empty:#444444;
---color-belegt:#555555;
+--bg-dark: #101010;
+--panel-bg: #1c1c1c;
+--panel-border: #3a3a3a;
+--accent-green: #f39a32;
+--highlight-yellow: #ffad42;
+--alert-red: #ff3333;
+--text-main: #e6e6e6;
+--text-dim: #a0a0a0;
+--slot-bg: #141414;
+--color-frei: #ffad42;
+--color-gebucht: #f39a32;
+--color-pause: #66513d;
+--color-theorie: #FF5252;
+--color-termin: #3498DB;
+--color-empty: #444444;
+--color-belegt: #555555;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{background-color:var(--bg-dark);color:var(--text-main);font-family:'Share Tech Mono',monospace;padding:10px}
-h1,h2,h3{font-family:'Teko',sans-serif;text-transform:uppercase;letter-spacing:2px}
-header{background-color:var(--panel-bg);border:2px solid var(--panel-border);padding:15px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 0 10px rgba(0,0,0,.7)}
-.status-tag{background:var(--panel-border);color:var(--highlight-yellow);padding:2px 8px;font-size:.85rem;border:1px solid var(--highlight-yellow)}
-.btn-mil{background:var(--panel-bg);color:var(--text-main);border:1px solid var(--accent-green);padding:8px 14px;cursor:pointer;font-family:'Share Tech Mono',monospace;text-transform:uppercase;transition:all .2s}
-.btn-mil:hover,.btn-mil.active{background:var(--accent-green);color:#000;font-weight:bold}
-.btn-alert{border-color:var(--alert-red)}
-.btn-alert:hover{background:var(--alert-red);color:#fff}
-.auth-card{max-width:420px;margin:40px auto;background:var(--panel-bg);border:2px solid var(--panel-border);padding:25px;box-shadow:0 0 15px rgba(0,0,0,.8)}
-.form-group{margin-bottom:15px}
-.form-group label{display:block;font-size:.8rem;color:var(--text-dim);margin-bottom:5px}
-.form-group input,.form-group select{width:100%;padding:10px;background:#111;border:1px solid var(--panel-border);color:var(--text-main);font-family:'Share Tech Mono',monospace}
-.day-tabs{display:flex;gap:5px;margin-bottom:15px;flex-wrap:wrap}
-.day-tab-btn{flex:1;min-width:100px;background:var(--panel-bg);color:var(--text-main);border:1px solid var(--panel-border);padding:10px;cursor:pointer;font-family:'Teko',sans-serif;font-size:1.2rem;text-transform:uppercase;letter-spacing:1px;text-align:center;transition:all .2s}
-.day-tab-btn:hover{border-color:var(--highlight-yellow);color:var(--highlight-yellow)}
-.day-tab-btn.active{background:var(--accent-green);color:#000;border-color:var(--highlight-yellow);font-weight:bold}
-.day-column{background:var(--panel-bg);border:1px solid var(--panel-border);padding:15px}
-.day-header{background:var(--panel-border);padding:8px 12px;margin-bottom:15px;color:var(--highlight-yellow);font-size:1.3rem;font-family:'Teko',sans-serif;text-transform:uppercase;letter-spacing:1px;display:flex;justify-content:space-between;align-items:center}
-.slots-grid{display:grid;grid-template-columns:1fr;gap:10px}
-.slot-card{background:var(--slot-bg);border:1px solid var(--panel-border);padding:10px;display:grid;grid-template-columns:140px 1fr 120px;align-items:center;gap:10px}
-.slot-left{display:flex;align-items:center;gap:4px;cursor:pointer}
-.slot-time-clickable{font-family:'Teko',sans-serif;font-size:1.2rem;color:var(--highlight-yellow);letter-spacing:1px;background:#111;border:1px dashed var(--panel-border);padding:2px 6px;text-align:center;width:100%;transition:all .2s}
-.slot-time-clickable:hover{border-color:var(--highlight-yellow);background:rgba(243,154,50,.12)}
-.slot-time-static{font-family:'Teko',sans-serif;font-size:1.2rem;color:var(--highlight-yellow);letter-spacing:1px}
-.slot-center{display:flex;flex-direction:column;align-items:center;justify-content:center}
-.slot-status{font-weight:bold;cursor:pointer;padding:6px 15px;background:var(--color-empty);color:#fff;border:1px dashed var(--color-empty);user-select:none;font-size:.95rem;display:flex;justify-content:center;align-items:center;text-align:center;width:100%;max-width:80%}
-.slot-status.frei{background:var(--color-frei);color:#000;border:1px solid var(--color-frei)}
-.slot-status.gebucht{background:var(--color-gebucht);color:#fff;border:1px solid var(--color-gebucht)}
-.slot-status.pause{background:var(--color-pause);color:#000;border:1px solid var(--color-pause)}
-.slot-status.wartet{background:#fff;color:#000;border:1px solid #fff}
-.slot-status.theorie{background:var(--color-theorie);color:#000;border:1px solid var(--color-theorie)}
-.slot-status.termin{background:var(--color-termin);color:#000;border:1px solid var(--color-termin)}
-.slot-status.belegt{background:var(--color-belegt);color:#fff;border:1px solid var(--color-belegt)}
-.slot-status.empty{background:var(--color-empty);color:#fff;border:1px dashed var(--color-empty)}
-.slot-type{font-size:.75rem;color:var(--text-dim);cursor:pointer;text-decoration:underline;user-select:none;margin-top:2px;text-align:right}
-.slot-type-fahrprüfung{color:#ff3333!important;font-weight:bold}
-.slot-right{text-align:right;font-size:.85rem;color:var(--text-dim);display:flex;flex-direction:column;align-items:flex-end;justify-content:center}
-.admin-panel{background:var(--panel-bg);border:2px solid var(--highlight-yellow);padding:15px;margin-bottom:20px}
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);justify-content:center;align-items:center;z-index:1000}
-.modal-content{background:var(--panel-bg);border:2px solid var(--highlight-yellow);padding:20px;width:95%;max-width:550px}
-.modal-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;margin-top:15px}
-.time-picker-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:10px}
-.time-picker-column h4{font-size:1rem;color:var(--highlight-yellow);margin-bottom:8px;text-align:center;font-family:'Teko',sans-serif;letter-spacing:1px}
-.time-scroll-box{background:#111;border:1px solid var(--panel-border);height:160px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:5px}
-.time-option-btn{background:var(--panel-bg);color:var(--text-main);border:1px solid var(--panel-border);padding:8px;text-align:center;cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:1.1rem}
-.time-option-btn:hover,.time-option-btn.selected{background:var(--highlight-yellow);color:#000;font-weight:bold;border-color:var(--highlight-yellow)}
-.quick-duration-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:15px}
-.chip-btn{flex:1;background:#111;border:1px solid var(--panel-border);color:var(--text-main);padding:6px;font-family:'Share Tech Mono',monospace;cursor:pointer;font-size:.85rem;text-align:center}
-.chip-btn:hover{border-color:var(--highlight-yellow);color:var(--highlight-yellow)}
-.hidden{display:none!important}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+background-color: var(--bg-dark);
+color: var(--text-main);
+font-family: 'Share Tech Mono', monospace;
+padding: 10px;
+}
+h1, h2, h3 {
+font-family: 'Teko', sans-serif;
+text-transform: uppercase;
+letter-spacing: 2px;
+}
+header {
+background-color: var(--panel-bg);
+border: 2px solid var(--panel-border);
+padding: 15px;
+margin-bottom: 15px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0 0 10px rgba(0,0,0,0.7);
+}
+.status-tag {
+background: var(--panel-border);
+color: var(--highlight-yellow);
+padding: 2px 8px;
+font-size: 0.85rem;
+border: 1px solid var(--highlight-yellow);
+}
+.btn-mil {
+background: var(--panel-bg);
+color: var(--text-main);
+border: 1px solid var(--accent-green);
+padding: 8px 14px;
+cursor: pointer;
+font-family: 'Share Tech Mono', monospace;
+text-transform: uppercase;
+transition: all 0.2s;
+}
+.btn-mil:hover, .btn-mil.active {
+background: var(--accent-green);
+color: #000;
+font-weight: bold;
+}
+.btn-alert { border-color: var(--alert-red); }
+.btn-alert:hover { background: var(--alert-red); color: #fff; }
+.auth-card {
+max-width: 420px;
+margin: 40px auto;
+background: var(--panel-bg);
+border: 2px solid var(--panel-border);
+padding: 25px;
+box-shadow: 0 0 15px rgba(0,0,0,0.8);
+}
+.form-group { margin-bottom: 15px; }
+.form-group label {
+display: block;
+font-size: 0.8rem;
+color: var(--text-dim);
+margin-bottom: 5px;
+}
+.form-group input, .form-group select {
+width: 100%;
+padding: 10px;
+background: #111111;
+border: 1px solid var(--panel-border);
+color: var(--text-main);
+font-family: 'Share Tech Mono', monospace;
+}
+.day-tabs {
+display: flex;
+gap: 5px;
+margin-bottom: 15px;
+flex-wrap: wrap;
+}
+.day-tab-btn {
+flex: 1;
+min-width: 100px;
+background: var(--panel-bg);
+color: var(--text-main);
+border: 1px solid var(--panel-border);
+padding: 10px;
+cursor: pointer;
+font-family: 'Teko', sans-serif;
+font-size: 1.2rem;
+text-transform: uppercase;
+letter-spacing: 1px;
+text-align: center;
+transition: all 0.2s;
+}
+.day-tab-btn:hover {
+border-color: var(--highlight-yellow);
+color: var(--highlight-yellow);
+}
+.day-tab-btn.active {
+background: var(--accent-green);
+color: #000;
+border-color: var(--highlight-yellow);
+font-weight: bold;
+}
+.day-column {
+background: var(--panel-bg);
+border: 1px solid var(--panel-border);
+padding: 15px;
+}
+.day-header {
+background: var(--panel-border);
+padding: 8px 12px;
+margin-bottom: 15px;
+color: var(--highlight-yellow);
+font-size: 1.3rem;
+font-family: 'Teko', sans-serif;
+text-transform: uppercase;
+letter-spacing: 1px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.slots-grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: 10px;
+}
+.slot-card {
+background: var(--slot-bg);
+border: 1px solid var(--panel-border);
+padding: 10px;
+display: grid;
+grid-template-columns: 140px 1fr 120px;
+align-items: center;
+gap: 10px;
+}
+.slot-left {
+display: flex;
+align-items: center;
+gap: 4px;
+cursor: pointer;
+}
+.slot-time-clickable {
+font-family: 'Teko', sans-serif;
+font-size: 1.2rem;
+color: var(--highlight-yellow);
+letter-spacing: 1px;
+background: #111111;
+border: 1px dashed var(--panel-border);
+padding: 2px 6px;
+text-align: center;
+width: 100%;
+transition: all 0.2s;
+}
+.slot-time-clickable:hover {
+border-color: var(--highlight-yellow);
+background: rgba(243, 154, 50, 0.12);
+}
+.slot-time-static {
+font-family: 'Teko', sans-serif;
+font-size: 1.2rem;
+color: var(--highlight-yellow);
+letter-spacing: 1px;
+}
+.slot-center {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+.slot-status {
+font-weight: bold;
+cursor: pointer;
+padding: 6px 15px;
+background: var(--color-empty);
+color: #ffffff;
+border: 1px dashed var(--color-empty);
+user-select: none;
+font-size: 0.95rem;
+display: flex;
+justify-content: center;
+align-items: center;
+text-align: center;
+width: 100%;
+max-width: 80%;
+}
+.slot-status.frei {
+background: var(--color-frei);
+color: #000000;
+border: 1px solid var(--color-frei);
+}
+.slot-status.gebucht {
+background: var(--color-gebucht);
+color: #ffffff;
+border: 1px solid var(--color-gebucht);
+}
+.slot-status.pause {
+background: var(--color-pause);
+color: #000000;
+border: 1px solid var(--color-pause);
+}
+.slot-status.wartet {
+background: #ffffff;
+color: #000000;
+border: 1px solid #ffffff;
+}
+.slot-status.theorie {
+background: var(--color-theorie);
+color: #000000;
+border: 1px solid var(--color-theorie);
+}
+.slot-status.termin {
+background: var(--color-termin);
+color: #000000;
+border: 1px solid var(--color-termin);
+}
+.slot-status.belegt {
+background: var(--color-belegt);
+color: #ffffff;
+border: 1px solid var(--color-belegt);
+}
+.slot-status.empty {
+background: var(--color-empty);
+color: #ffffff;
+border: 1px dashed var(--color-empty);
+}
+.slot-type {
+font-size: 0.75rem;
+color: var(--text-dim);
+cursor: pointer;
+text-decoration: underline;
+user-select: none;
+margin-top: 2px;
+text-align: right;
+}
+.slot-type-fahrprüfung {
+color: #ff3333 !important;
+font-weight: bold;
+}
+.slot-right {
+text-align: right;
+font-size: 0.85rem;
+color: var(--text-dim);
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+justify-content: center;
+}
+.admin-panel {
+background: var(--panel-bg);
+border: 2px solid var(--highlight-yellow);
+padding: 15px;
+margin-bottom: 20px;
+}
+.modal {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0,0.85);
+justify-content: center;
+align-items: center;
+z-index: 1000;
+}
+.modal-content {
+background: var(--panel-bg);
+border: 2px solid var(--highlight-yellow);
+padding: 20px;
+width: 95%;
+max-width: 550px;
+}
+.modal-actions {
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+justify-content: space-between;
+margin-top: 15px;
+}
+.time-picker-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 15px;
+margin-top: 10px;
+}
+.time-picker-column h4 {
+font-size: 1rem;
+color: var(--highlight-yellow);
+margin-bottom: 8px;
+text-align: center;
+font-family: 'Teko', sans-serif;
+letter-spacing: 1px;
+}
+.time-scroll-box {
+background: #111111;
+border: 1px solid var(--panel-border);
+height: 160px;
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+gap: 4px;
+padding: 5px;
+}
+.time-option-btn {
+background: var(--panel-bg);
+color: var(--text-main);
+border: 1px solid var(--panel-border);
+padding: 8px;
+text-align: center;
+cursor: pointer;
+font-family: 'Share Tech Mono', monospace;
+font-size: 1.1rem;
+}
+.time-option-btn:hover, .time-option-btn.selected {
+background: var(--highlight-yellow);
+color: #000;
+font-weight: bold;
+border-color: var(--highlight-yellow);
+}
+.quick-duration-chips {
+display: flex;
+gap: 5px;
+flex-wrap: wrap;
+margin-top: 15px;
+}
+.chip-btn {
+flex: 1;
+background: #111111;
+border: 1px solid var(--panel-border);
+color: var(--text-main);
+padding: 6px;
+font-family: 'Share Tech Mono', monospace;
+cursor: pointer;
+font-size: 0.85rem;
+text-align: center;
+}
+.chip-btn:hover {
+border-color: var(--highlight-yellow);
+color: var(--highlight-yellow);
+}
+.site-footer {
+margin-top: 24px;
+padding: 14px;
+border: 1px solid var(--panel-border);
+background: var(--panel-bg);
+color: var(--text-dim);
+font-size: 0.85rem;
+}
+.imprint-details summary {
+color: var(--highlight-yellow);
+cursor: pointer;
+font-family: 'Teko', sans-serif;
+font-size: 1.25rem;
+letter-spacing: 1px;
+text-transform: uppercase;
+outline: none;
+}
+.imprint-content {
+margin-top: 14px;
+line-height: 1.7;
+overflow-wrap: anywhere;
+}
+.imprint-content h2 {
+color: var(--highlight-yellow);
+font-size: 1.2rem;
+margin: 18px 0 6px;
+}
+.imprint-content h2:first-child { margin-top: 0; }
+.imprint-content p { margin: 0 0 10px; }
+.imprint-content a { color: var(--highlight-yellow); }
+.hidden { display: none !important; }
 </style>
 </head>
 <body>
@@ -77,10 +404,13 @@ header{background-color:var(--panel-bg);border:2px solid var(--panel-border);pad
 <button id="logout-btn" class="btn-mil btn-alert hidden">Abmelden</button>
 </div>
 </header>
+<!-- AUTH SECTION -->
 <div id="auth-section">
 <div class="auth-card">
 <h2>[ ANMELDUNG ]</h2>
-<p style="font-size:.8rem;color:var(--text-dim);margin-bottom:15px;">Fahrschüler: Vom Fahrlehrer angelegten Namen eingeben. Bei der Erst-Anmeldung vergibst du deine eigene PIN.</p>
+<p style="font-size:0.8rem; color:var(--text-dim); margin-bottom:15px;">
+Fahrschüler: Vom Fahrlehrer angelegten Namen eingeben. Bei der Erst-Anmeldung vergibst du deine eigene PIN.
+</p>
 <div class="form-group">
 <label>VOR- & NACHNAME</label>
 <input type="text" id="login-id" placeholder="z. B. Max Mustermann">
@@ -89,21 +419,22 @@ header{background-color:var(--panel-bg);border:2px solid var(--panel-border);pad
 <label>PIN (4-STELLIG)</label>
 <input type="password" id="login-pin" placeholder="****" maxlength="4">
 </div>
-<button id="login-btn" class="btn-mil" style="width:100%;">EINLOGGEN</button>
-<div id="first-login-notice" class="hidden" style="margin-top:15px;border-top:1px solid var(--panel-border);padding-top:10px;">
-<p style="font-size:.75rem;color:var(--highlight-yellow);">Willkommen! Bitte vergib bei deiner ersten Anmeldung deine eigene 4-stellige PIN:</p>
-<div class="form-group" style="margin-top:10px;">
+<button id="login-btn" class="btn-mil" style="width: 100%;">EINLOGGEN</button>
+<div id="first-login-notice" class="hidden" style="margin-top: 15px; border-top: 1px solid var(--panel-border); padding-top: 10px;">
+<p style="font-size: 0.75rem; color: var(--highlight-yellow);">Willkommen! Bitte vergib bei deiner ersten Anmeldung deine eigene 4-stellige PIN:</p>
+<div class="form-group" style="margin-top: 10px;">
 <input type="password" id="new-pin" placeholder="Neue Wunsch-PIN" maxlength="4">
 </div>
-<button id="set-pin-btn" class="btn-mil" style="width:100%;">PIN SPEICHERN & EINLOGGEN</button>
+<button id="set-pin-btn" class="btn-mil" style="width: 100%;">PIN SPEICHERN & EINLOGGEN</button>
 </div>
 </div>
 </div>
+<!-- MAIN APP SECTION -->
 <div id="app-screen" class="hidden">
 <div id="admin-panel" class="admin-panel hidden">
 <h3>VERWALTUNGSPANEL (FAHRLEHRER)</h3>
-<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
-<span style="color:var(--text-dim);font-size:.85rem;">Verwalte Fahrschüler und Abholorte direkt hier.</span>
+<div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
+<span style="color:var(--text-dim);font-size:0.85rem;">Verwalte Fahrschüler und Abholorte direkt hier.</span>
 </div>
 <div class="admin-management-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px;margin-top:18px;">
 <section style="border:1px solid var(--panel-border);padding:12px;background:#141414;">
@@ -140,6 +471,65 @@ header{background-color:var(--panel-bg);border:2px solid var(--panel-border);pad
 <div class="day-tabs" id="day-tabs-container"></div>
 <div id="schedule-container"></div>
 </div>
+
+<!-- IMPRESSUM UND DATENSCHUTZ -->
+<footer class="site-footer">
+<details class="imprint-details">
+<summary>IMPRESSUM</summary>
+<div class="imprint-content">
+<h2>ANGABEN GEMÄẞ § 5 DDG</h2>
+<p>Onur Sümen<br>Am Berg 7<br>35232 Dautphetal</p>
+<p><strong>Hinweis zur Tätigkeit:</strong><br>Diese Web-Anwendung dient der persönlichen Terminkoordination und Stundenplanung im Rahmen meiner Tätigkeit als Fahrlehrer in Ausbildung bei der Fahrschule Netsch.</p>
+<h2>KONTAKT</h2>
+<p>Telefon: 01794318944<br>E-Mail: <a href="mailto:onursuemen@gmail.com">onursuemen@gmail.com</a></p>
+<h2>BERUFSBEZEICHNUNG UND BERUFSRECHTLICHE REGELUNGEN</h2>
+<p><strong>Berufsbezeichnung:</strong> Fahrlehrer in Ausbildung (verliehen in der Bundesrepublik Deutschland)</p>
+<p><strong>Zuständige Erlaubnis- und Aufsichtsbehörde:</strong><br>Landkreis Marburg-Biedenkopf – Fachbereich Straßenverkehr<br>Im Lichtenholz 60<br>35043 Marburg</p>
+<p><strong>Es gelten folgende berufsrechtliche Regelungen:</strong><br>Fahrlehrergesetz (FahrlG)<br>Durchführungsverordnung zum Fahrlehrergesetz (DV-FahrlG)</p>
+<h2>VERANTWORTLICH FÜR DEN INHALT NACH § 18 ABS. 2 MSTV</h2>
+<p>Onur Sümen<br>Am Berg 7<br>35232 Dautphetal</p>
+<h2>VERBRAUCHERSTREITBEILEGUNG / UNIVERSALSCHLICHTUNGSSTELLE</h2>
+<p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+</div>
+</details>
+
+<details class="imprint-details">
+<summary>DATENSCHUTZ</summary>
+<div class="imprint-content">
+<h2>1. VERANTWORTLICHER</h2>
+<p>Verantwortlich für die Verarbeitung personenbezogener Daten im Zusammenhang mit dieser Web-Anwendung ist:</p>
+<p>Onur Sümen<br>Am Berg 7<br>35232 Dautphetal<br>Telefon: 01794318944<br>E-Mail: <a href="mailto:onursuemen@gmail.com">onursuemen@gmail.com</a></p>
+<h2>2. ZWECK UND UMFANG DER DATENVERARBEITUNG</h2>
+<p>Die Web-Anwendung „Drive Desk“ dient der persönlichen Terminkoordination und Stundenplanung im Rahmen meiner Tätigkeit als Fahrlehrer in Ausbildung bei der Fahrschule Netsch. Dabei können insbesondere folgende Daten verarbeitet werden:</p>
+<p>• Namen von Fahrschülern<br>• selbst vergebene vierstellige PINs zur Anmeldung<br>• gebuchte, angefragte und verfügbare Fahrstunden sowie deren Datum und Uhrzeit<br>• Art der Fahrstunde bzw. des Termins<br>• ausgewählte Abholorte<br>• technische Informationen, die beim Aufruf der Anwendung durch die eingesetzten Dienste verarbeitet werden können, beispielsweise IP-Adresse und Browserinformationen</p>
+<p>Die Daten werden ausschließlich zur Organisation und Durchführung der Termin- und Stundenplanung sowie zur Bereitstellung der dafür erforderlichen Funktionen verwendet.</p>
+<h2>3. RECHTSGRUNDLAGEN</h2>
+<p>Die Verarbeitung erfolgt – soweit im jeweiligen Einzelfall anwendbar – auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (Durchführung vorvertraglicher oder vertraglicher Maßnahmen), Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer geordneten Termin- und Stundenplanung) oder Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Sofern eine Einwilligung erforderlich ist, kann diese jederzeit mit Wirkung für die Zukunft widerrufen werden.</p>
+<h2>4. HOSTING UND FIREBASE REALTIME DATABASE</h2>
+<p>Für die Speicherung und Synchronisierung der Planungsdaten wird Firebase Realtime Database von Google Ireland Limited bzw. Google LLC eingesetzt. Die in dieser Anwendung hinterlegte Datenbankadresse weist auf den Standort „europe-west1“ hin. In der Datenbank werden die für die Anwendung benötigten Schüler-, Termin-, Stundenplan- und Abholortdaten gespeichert.</p>
+<p>Bei der Nutzung von Firebase können technisch erforderliche Verbindungsdaten, insbesondere IP-Adresse und Geräte- bzw. Browserinformationen, durch Google verarbeitet werden. Die Verarbeitung erfolgt zur Bereitstellung, Absicherung und Funktionsfähigkeit des Datenbankdienstes. Weitere Informationen finden Sie in den Datenschutzhinweisen von Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a> sowie in den Informationen zu Firebase: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">https://firebase.google.com/support/privacy</a>.</p>
+<h2>5. GOOGLE FONTS</h2>
+<p>Diese Anwendung bindet Schriftarten über Google Fonts ein. Beim Laden der Schriftarten kann eine Verbindung zu Servern von Google hergestellt werden. Dabei kann insbesondere Ihre IP-Adresse an Google übermittelt werden. Informationen zum Datenschutz bei Google finden Sie unter <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a>.</p>
+<h2>6. LOKALE SPEICHERUNG IM BROWSER</h2>
+<p>Die Anwendung verwendet den lokalen Speicher Ihres Browsers (localStorage), um den aktuellen Anmeldestatus und die Benutzerrolle zu speichern. Diese Angaben verbleiben auf dem verwendeten Gerät bzw. im verwendeten Browser und werden beim Abmelden aus der Anwendung entfernt. Sie können den lokalen Speicher außerdem über die Einstellungen Ihres Browsers löschen.</p>
+<h2>7. SPEICHERDAUER</h2>
+<p>Die in Firebase gespeicherten Schüler- und Planungsdaten bleiben gespeichert, solange sie für die Termin- und Stundenplanung benötigt werden. Sie können im Rahmen der Verwaltungsfunktionen geändert oder gelöscht werden. Technische Protokoll- und Verbindungsdaten werden nach den Speicher- und Löschfristen des jeweiligen Dienstanbieters verarbeitet.</p>
+<h2>8. EMPFÄNGER UND DRITTLANDÜBERMITTLUNG</h2>
+<p>Empfänger der bei der Nutzung technisch anfallenden Daten können die für Firebase und Google Fonts eingesetzten Dienste von Google sein. Eine Verarbeitung durch Google-Unternehmen außerhalb der Europäischen Union bzw. des Europäischen Wirtschaftsraums kann nicht ausgeschlossen werden. Soweit dabei eine Übermittlung in ein Drittland erfolgt, richtet sie sich nach den hierfür geltenden datenschutzrechtlichen Vorgaben und den von Google eingesetzten Garantien.</p>
+<h2>9. IHRE RECHTE</h2>
+<p>Sie haben im Rahmen der gesetzlichen Voraussetzungen das Recht auf Auskunft über die Sie betreffenden personenbezogenen Daten (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen.</p>
+<p>Zur Ausübung Ihrer Rechte können Sie sich an die oben genannte Kontaktadresse wenden.</p>
+<h2>10. BESCHWERDERECHT BEI EINER AUFSICHTSBEHÖRDE</h2>
+<p>Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten zu beschweren. Zuständig kann insbesondere die Aufsichtsbehörde Ihres gewöhnlichen Aufenthaltsortes, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Datenschutzverstoßes sein.</p>
+<h2>11. HINWEIS ZUR PIN UND ZUR DATENSICHERHEIT</h2>
+<p>Die Anmeldung erfolgt über eine vierstellige PIN. Verwenden Sie hierfür keine PIN, die Sie auch für andere Dienste oder wichtige Zugänge nutzen. Die Sicherheit der gespeicherten Daten hängt insbesondere von der Konfiguration der Zugriffsregeln der Firebase-Datenbank und dem Schutz der Zugangsdaten ab. Es sollten keine besonders sensiblen oder für die Stundenplanung nicht erforderlichen Angaben in der Anwendung gespeichert werden.</p>
+<h2>12. ÄNDERUNGEN DIESER DATENSCHUTZHINWEISE</h2>
+<p>Diese Datenschutzhinweise können angepasst werden, wenn sich die Anwendung, die eingesetzten Dienste oder die rechtlichen Anforderungen ändern. Es gilt die jeweils in der Anwendung veröffentlichte Fassung.</p>
+</div>
+</details>
+</footer>
+
+<!-- BOOKING / ASSIGNMENT MODAL -->
 <div id="booking-modal" class="modal">
 <div class="modal-content">
 <h3 id="modal-title">FAHRSTUNDE BUCHEN / VERGEBEN</h3>
@@ -164,20 +554,22 @@ header{background-color:var(--panel-bg);border:2px solid var(--panel-border);pad
 <select id="modal-location-select"></select>
 </div>
 <div class="modal-actions">
-<button id="modal-free-btn" class="btn-mil hidden" style="border-color:var(--color-frei);">frei</button>
-<button id="modal-termin-btn" class="btn-mil hidden" style="border-color:var(--color-termin);">Termin</button>
-<button id="modal-theorie-btn" class="btn-mil hidden" style="border-color:var(--color-theorie);">Theorieunterricht</button>
-<button id="modal-pause-btn" class="btn-mil hidden" style="border-color:var(--color-pause);">Pause</button>
-<button id="modal-reset-btn" class="btn-mil hidden" style="border-color:var(--text-dim);">-</button>
+<button id="modal-free-btn" class="btn-mil hidden" style="border-color: var(--color-frei);">frei</button>
+<button id="modal-termin-btn" class="btn-mil hidden" style="border-color: var(--color-termin);">Termin</button>
+<button id="modal-theorie-btn" class="btn-mil hidden" style="border-color: var(--color-theorie);">Theorieunterricht</button>
+<button id="modal-pause-btn" class="btn-mil hidden" style="border-color: var(--color-pause);">Pause</button>
+<button id="modal-reset-btn" class="btn-mil hidden" style="border-color: var(--text-dim);">-</button>
 <button id="modal-save-btn" class="btn-mil">Speichern</button>
 <button id="modal-cancel-btn" class="btn-mil btn-alert">Abbrechen</button>
 </div>
 </div>
 </div>
+
+<!-- TIME CLOCK MODAL -->
 <div id="time-clock-modal" class="modal">
-<div class="modal-content" style="max-width:480px;">
+<div class="modal-content" style="max-width: 480px;">
 <h3>ZEITSPANNE EINSTELLEN</h3>
-<p style="font-size:.8rem;color:var(--text-dim);margin-bottom:10px;" id="time-clock-subtitle"></p>
+<p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 10px;" id="time-clock-subtitle"></p>
 <div class="time-picker-grid">
 <div class="time-picker-column">
 <h4>STARTUHRZEIT</h4>
@@ -188,8 +580,8 @@ header{background-color:var(--panel-bg);border:2px solid var(--panel-border);pad
 <div class="time-scroll-box" id="end-time-scroll"></div>
 </div>
 </div>
-<div style="margin-top:15px;">
-<label style="font-size:.8rem;color:var(--text-dim);">SCHNELL-DAUER WÄHLEN</label>
+<div style="margin-top: 15px;">
+<label style="font-size: 0.8rem; color: var(--text-dim);">SCHNELL-DAUER WÄHLEN</label>
 <div class="quick-duration-chips">
 <button class="chip-btn" onclick="applyQuickDuration(15)">15 Min.</button>
 <button class="chip-btn" onclick="applyQuickDuration(30)">30 Min.</button>
@@ -199,151 +591,192 @@ header{background-color:var(--panel-bg);border:2px solid var(--panel-border);pad
 <button class="chip-btn" onclick="applyQuickDuration(90)">90 Min.</button>
 </div>
 </div>
-<div class="modal-actions" style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
-<button id="time-clock-cancel" class="btn-mil btn-alert" style="width:100%;">Abbrechen</button>
-<button id="time-clock-delete" class="btn-mil btn-alert" style="width:100%;border-color:var(--alert-red);">Uhrzeit löschen</button>
-<button id="time-clock-save" class="btn-mil" style="width:100%;">Zeit übernehmen</button>
+<div class="modal-actions" style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+<button id="time-clock-cancel" class="btn-mil btn-alert" style="width: 100%;">Abbrechen</button>
+<button id="time-clock-delete" class="btn-mil btn-alert" style="width: 100%; border-color: var(--alert-red);">Uhrzeit löschen</button>
+<button id="time-clock-save" class="btn-mil" style="width: 100%;">Zeit übernehmen</button>
 </div>
 </div>
 </div>
+
+<!-- FIREBASE INTEGRATION -->
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import {getDatabase,ref,set,push,onValue,update,remove} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-const firebaseConfig={
-apiKey:"AIzaSyDVtSHIaWbAqWd6uPZYronIv7_EXkx4zM",
-authDomain:"fahrenmitonur.firebaseapp.com",
-databaseURL:"https://fahrenmitonur-default-rtdb.europe-west1.firebasedatabase.app",
-projectId:"fahrenmitonur",
-storageBucket:"fahrenmitonur.firebasestorage.app",
-messagingSenderId:"241473711283",
-appId:"1:241473711283:web:27fbf7591c477f332794c6"
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getDatabase, ref, set, push, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+const firebaseConfig = {
+apiKey: "AIzaSyDVtSHIaWbAqWd6uPZYronIv7_EXkx4zM",
+authDomain: "fahrenmitonur.firebaseapp.com",
+databaseURL: "https://fahrenmitonur-default-rtdb.europe-west1.firebasedatabase.app",
+projectId: "fahrenmitonur",
+storageBucket: "fahrenmitonur.firebasestorage.app",
+messagingSenderId: "241473711283",
+appId: "1:241473711283:web:27fbf7591c477f332794c6"
 };
-const app=initializeApp(firebaseConfig);
-const db=getDatabase(app);
-const DAYS=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
-const DEFAULT_TIME_SLOTS_STANDARD=[
-{id:"s1",time:"07:00 - 08:30",duration:90},
-{id:"s2",time:"08:30 - 10:00",duration:90},
-{id:"s3",time:"10:00 - 11:30",duration:90},
-{id:"s4",time:"11:30 - 13:00",duration:90},
-{id:"s5",time:"13:00 - 14:30",duration:90},
-{id:"s6",time:"14:30 - 16:00",duration:90},
-{id:"s7",time:"16:00 - 17:30",duration:90},
-{id:"s8",time:"17:30 - 18:00",duration:30},
-{id:"s9",time:"18:00 - 19:30",duration:90},
-{id:"s10",time:"19:30 - 21:00",duration:90},
-{id:"s11",time:"21:00 - 22:30",duration:90},
-{id:"s12",time:"22:30 - 24:00",duration:90}
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// DSTT-Standard: 90-Minuten-Blöcke ab 07:00 Uhr.
+// Pause: 17:30-18:00 Uhr.
+// Montag bis Donnerstag: 18:00-19:30 Uhr Theorieunterricht.
+// Zusätzlicher letzter Block: 22:30-24:00 Uhr.
+const DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+const DEFAULT_TIME_SLOTS_STANDARD = [
+{ id: "s1", time: "07:00 - 08:30", duration: 90 },
+{ id: "s2", time: "08:30 - 10:00", duration: 90 },
+{ id: "s3", time: "10:00 - 11:30", duration: 90 },
+{ id: "s4", time: "11:30 - 13:00", duration: 90 },
+{ id: "s5", time: "13:00 - 14:30", duration: 90 },
+{ id: "s6", time: "14:30 - 16:00", duration: 90 },
+{ id: "s7", time: "16:00 - 17:30", duration: 90 },
+{ id: "s8", time: "17:30 - 18:00", duration: 30 },
+{ id: "s9", time: "18:00 - 19:30", duration: 90 },
+{ id: "s10", time: "19:30 - 21:00", duration: 90 },
+{ id: "s11", time: "21:00 - 22:30", duration: 90 },
+{ id: "s12", time: "22:30 - 24:00", duration: 90 }
 ];
-const DEFAULT_TIME_SLOTS_FREITAG=DEFAULT_TIME_SLOTS_STANDARD;
-function createDefaultWeekSchedule(){
-const schedule={};
-DAYS.forEach(day=>{
-DEFAULT_TIME_SLOTS_STANDARD.forEach(slot=>{
-const isTheory=["Montag","Dienstag","Mittwoch","Donnerstag"].includes(day)&&slot.time==="18:00 - 19:30";
-const isBreak=slot.time==="17:30 - 18:00";
-schedule[`${day}_${slot.id}`]={status:isTheory?"Theorieunterricht":(isBreak?"Pause":"-"),type:"Übungsfahrt",location:""};
+const DEFAULT_TIME_SLOTS_FREITAG = DEFAULT_TIME_SLOTS_STANDARD;
+function createDefaultWeekSchedule() {
+const schedule = {};
+DAYS.forEach(day => {
+DEFAULT_TIME_SLOTS_STANDARD.forEach(slot => {
+const isTheory =
+["Montag", "Dienstag", "Mittwoch", "Donnerstag"].includes(day)
+&& slot.time === "18:00 - 19:30";
+const isBreak = slot.time === "17:30 - 18:00";
+schedule[`${day}_${slot.id}`] = {
+status: isTheory
+? "Theorieunterricht"
+: (isBreak ? "Pause" : "-"),
+type: "Übungsfahrt",
+location: ""
+};
 });
 });
 return schedule;
 }
-const DEFAULT_WEEK_SCHEDULE=createDefaultWeekSchedule();
-let activeDay="Montag";
-let currentUser=localStorage.getItem('hq_current_user')||null;
-let userRole=localStorage.getItem('hq_user_role')||null;
-let dbUsers={};
-let weekData={};
-let customTimeSlots={};
-const DEFAULT_PICKUP_LOCATIONS=[
-"Biedenkopf, Fahrschule","Biedenkopf, Bahnhof","Biedenkopf, Wissenscampus",
-"Biedenkopf, Marktplatz","Biedenkopf, Kaufland","Friedensdorf, Fahrschule",
-"Dautphe, Fuhrpark Netsch","Dautphe, REWE","LTS Schule","BSB","Arbeitsort","Zuhause"
+const DEFAULT_WEEK_SCHEDULE = createDefaultWeekSchedule();
+let activeDay = "Montag";
+let currentUser = localStorage.getItem('hq_current_user') || null;
+let userRole = localStorage.getItem('hq_user_role') || null;
+let dbUsers = {};
+let weekData = {};
+let customTimeSlots = {};
+const DEFAULT_PICKUP_LOCATIONS = [
+"Biedenkopf, Fahrschule", "Biedenkopf, Bahnhof", "Biedenkopf, Wissenscampus",
+"Biedenkopf, Marktplatz", "Biedenkopf, Kaufland", "Friedensdorf, Fahrschule",
+"Dautphe, Fuhrpark Netsch", "Dautphe, REWE", "LTS Schule", "BSB", "Arbeitsort", "Zuhause"
 ];
-let pickupLocations=[...DEFAULT_PICKUP_LOCATIONS];
-function getSlotsForDay(day){
-if(customTimeSlots&&customTimeSlots[`ZEITEN_${day}`])return customTimeSlots[`ZEITEN_${day}`];
-if(day==="Freitag")return DEFAULT_TIME_SLOTS_FREITAG;
+let pickupLocations = [...DEFAULT_PICKUP_LOCATIONS];
+function getSlotsForDay(day) {
+if (customTimeSlots && customTimeSlots[`ZEITEN_${day}`]) {
+return customTimeSlots[`ZEITEN_${day}`];
+}
+if (day === "Freitag") {
+return DEFAULT_TIME_SLOTS_FREITAG;
+}
 return DEFAULT_TIME_SLOTS_STANDARD;
 }
-function flexCalculateDuration(timeStr){
-const parts=timeStr.split('-');
-if(parts.length!==2)return null;
-const parseMinutes=(str)=>{
-const match=str.trim().match(/^(\d{1,2}):(\d{2})$/);
-if(!match)return null;
-return parseInt(match[1],10)*60+parseInt(match[2],10);
+function flexCalculateDuration(timeStr) {
+const parts = timeStr.split('-');
+if (parts.length !== 2) return null;
+const parseMinutes = (str) => {
+const match = str.trim().match(/^(\d{1,2}):(\d{2})$/);
+if (!match) return null;
+return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
 };
-const start=parseMinutes(parts[0]);
-const end=parseMinutes(parts[1]);
-if(start===null||end===null)return null;
-let diff=end-start;
-if(diff<=0)diff+=24*60;
+const start = parseMinutes(parts[0]);
+const end = parseMinutes(parts[1]);
+if (start === null || end === null) return null;
+let diff = end - start;
+if (diff <= 0) diff += 24 * 60;
 return diff;
 }
-onValue(ref(db,"schueler/"),snapshot=>{
-dbUsers=snapshot.val()||{};
-if(userRole==="admin")loadStudentList();
+onValue(ref(db, "schueler/"), (snapshot) => {
+dbUsers = snapshot.val() || {};
+if (userRole === "admin") loadStudentList();
 });
-onValue(ref(db,"wochenplan/"),snapshot=>{
-weekData=snapshot.val()||{};
-if(!weekData||Object.keys(weekData).length===0)weekData=DEFAULT_WEEK_SCHEDULE;
-if(currentUser)renderSchedule();
+onValue(ref(db, "wochenplan/"), (snapshot) => {
+weekData = snapshot.val() || {};
+if (!weekData || Object.keys(weekData).length === 0) {
+weekData = DEFAULT_WEEK_SCHEDULE;
+}
+if (currentUser) renderSchedule();
 });
-onValue(ref(db,"wochenstruktur/"),snapshot=>{
-customTimeSlots=snapshot.val()||{};
-if(currentUser)renderSchedule();
+onValue(ref(db, "wochenstruktur/"), (snapshot) => {
+customTimeSlots = snapshot.val() || {};
+if (currentUser) renderSchedule();
 });
-onValue(ref(db,"einstellungen/abholorte"),snapshot=>{
-const savedLocations=snapshot.val();
-if(Array.isArray(savedLocations)){
-pickupLocations=savedLocations.filter(value=>typeof value==="string"&&value.trim());
-}else{
-pickupLocations=[...DEFAULT_PICKUP_LOCATIONS];
-if(savedLocations===null){
-set(ref(db,"einstellungen/abholorte"),pickupLocations).catch(err=>console.error("Abholorte konnten nicht initialisiert werden:",err));
+onValue(ref(db, "einstellungen/abholorte"), (snapshot) => {
+const savedLocations = snapshot.val();
+if (Array.isArray(savedLocations)) {
+pickupLocations = savedLocations.filter(value => typeof value === "string" && value.trim());
+} else {
+pickupLocations = [...DEFAULT_PICKUP_LOCATIONS];
+if (savedLocations === null) {
+set(ref(db, "einstellungen/abholorte"), pickupLocations).catch(err =>
+console.error("Abholorte konnten nicht initialisiert werden:", err)
+);
 }
 }
 renderPickupLocationSelect();
-if(userRole==="admin")renderLocationManagement();
+if (userRole === "admin") renderLocationManagement();
 });
-if(currentUser&&userRole)initApp();
-document.getElementById('login-btn').addEventListener('click',()=>{
-const inputId=document.getElementById('login-id').value.trim();
-const pin=document.getElementById('login-pin').value.trim();
-if(pin==="0888"){
-userRole="admin";
-currentUser="Fahrlehrer (Admin)";
+if (currentUser && userRole) {
+initApp();
+}
+document.getElementById('login-btn').addEventListener('click', () => {
+const inputId = document.getElementById('login-id').value.trim();
+const pin = document.getElementById('login-pin').value.trim();
+if (pin === "0888") {
+userRole = "admin";
+currentUser = "Fahrlehrer (Admin)";
 saveSession();
 initApp();
 return;
 }
-if(!inputId){alert("Bitte gib deinen Namen ein!");return;}
-const userEntry=Object.entries(dbUsers).find(([id,s])=>s.name&&s.name.toLowerCase()===inputId.toLowerCase());
-if(!userEntry){alert("Du wurdest noch nicht vom Fahrlehrer im System angelegt!");return;}
-const [firebaseKey,studentData]=userEntry;
-if(!studentData.pin){
+if (!inputId) {
+alert("Bitte gib deinen Namen ein!");
+return;
+}
+const userEntry = Object.entries(dbUsers).find(([id, s]) =>
+s.name && s.name.toLowerCase() === inputId.toLowerCase()
+);
+if (!userEntry) {
+alert("Du wurdest noch nicht vom Fahrlehrer im System angelegt!");
+return;
+}
+const [firebaseKey, studentData] = userEntry;
+if (!studentData.pin) {
 document.getElementById('first-login-notice').classList.remove('hidden');
 document.getElementById('login-btn').classList.add('hidden');
 document.getElementById('pin-group').classList.add('hidden');
 return;
 }
-if(studentData.pin===pin){
-userRole="student";
-currentUser=studentData.name;
+if (studentData.pin === pin) {
+userRole = "student";
+currentUser = studentData.name;
 saveSession();
 initApp();
-}else{alert("Falsche PIN!");}
+} else {
+alert("Falsche PIN!");
+}
 });
-document.getElementById('set-pin-btn').addEventListener('click',()=>{
-const inputId=document.getElementById('login-id').value.trim();
-const newPin=document.getElementById('new-pin').value.trim();
-if(newPin.length!==4||isNaN(newPin)){alert("Die PIN muss exakt aus 4 Zahlen bestehen!");return;}
-const userEntry=Object.entries(dbUsers).find(([id,s])=>s.name&&s.name.toLowerCase()===inputId.toLowerCase());
-if(userEntry){
-const [firebaseKey,studentData]=userEntry;
-update(ref(db,`schueler/${firebaseKey}`),{pin:newPin}).then(()=>{
-userRole="student";
-currentUser=studentData.name;
+document.getElementById('set-pin-btn').addEventListener('click', () => {
+const inputId = document.getElementById('login-id').value.trim();
+const newPin = document.getElementById('new-pin').value.trim();
+if (newPin.length !== 4 || isNaN(newPin)) {
+alert("Die PIN muss exakt aus 4 Zahlen bestehen!");
+return;
+}
+const userEntry = Object.entries(dbUsers).find(([id, s]) =>
+s.name && s.name.toLowerCase() === inputId.toLowerCase()
+);
+if (userEntry) {
+const [firebaseKey, studentData] = userEntry;
+update(ref(db, `schueler/${firebaseKey}`), { pin: newPin })
+.then(() => {
+userRole = "student";
+currentUser = studentData.name;
 saveSession();
 document.getElementById('first-login-notice').classList.add('hidden');
 document.getElementById('login-btn').classList.remove('hidden');
@@ -353,16 +786,17 @@ initApp();
 });
 }
 });
-function saveSession(){
-localStorage.setItem('hq_current_user',currentUser);
-localStorage.setItem('hq_user_role',userRole);
+function saveSession() {
+localStorage.setItem('hq_current_user', currentUser);
+localStorage.setItem('hq_user_role', userRole);
 }
-function initApp(){
+function initApp() {
 document.getElementById('auth-section').classList.add('hidden');
 document.getElementById('app-screen').classList.remove('hidden');
 document.getElementById('logout-btn').classList.remove('hidden');
-document.getElementById('user-info').innerText=`${currentUser} [${userRole.toUpperCase()}]`;
-if(userRole==="admin"){
+document.getElementById('user-info').innerText =
+`${currentUser} [${userRole.toUpperCase()}]`;
+if (userRole === "admin") {
 document.getElementById('admin-panel').classList.remove('hidden');
 loadStudentList();
 renderStudentManagement();
@@ -370,424 +804,557 @@ renderLocationManagement();
 }
 renderSchedule();
 }
-document.getElementById('add-student-btn').addEventListener('click',async()=>{
-const name=document.getElementById('new-student-name').value.trim();
-if(!name)return alert("Bitte den Namen des Fahrschülers eingeben!");
-const exists=Object.values(dbUsers).some(student=>student.name&&student.name.toLowerCase()===name.toLowerCase());
-if(exists)return alert("Dieser Fahrschüler existiert bereits!");
-try{
-const newRef=push(ref(db,"schueler/"));
-await set(newRef,{name,pin:null,erstellt:new Date().toISOString()});
-document.getElementById('new-student-name').value="";
+document.getElementById('add-student-btn').addEventListener('click', async () => {
+const name = document.getElementById('new-student-name').value.trim();
+if (!name) return alert("Bitte den Namen des Fahrschülers eingeben!");
+const exists = Object.values(dbUsers).some(student =>
+student.name && student.name.toLowerCase() === name.toLowerCase()
+);
+if (exists) return alert("Dieser Fahrschüler existiert bereits!");
+try {
+const newRef = push(ref(db, "schueler/"));
+await set(newRef, { name, pin: null, erstellt: new Date().toISOString() });
+document.getElementById('new-student-name').value = "";
 alert(`Fahrschüler '${name}' wurde angelegt. Bei der ersten Anmeldung kann er seine eigene PIN vergeben.`);
-}catch(err){alert("Fehler beim Anlegen: "+err.message);}
+} catch (err) {
+alert("Fehler beim Anlegen: " + err.message);
+}
 });
-function renderStudentManagement(){
-const select=document.getElementById('student-management-select');
-const actions=document.getElementById('student-management-actions');
-if(!select||!actions)return;
-const previousSelection=select.value;
-const students=Object.entries(dbUsers).filter(([,student])=>student&&student.name).sort((a,b)=>a[1].name.localeCompare(b[1].name,'de',{sensitivity:'base'}));
-select.innerHTML='<option value="">Fahrschüler auswählen ...</option>';
-students.forEach(([key,student])=>{
-const option=document.createElement('option');
-option.value=key;
-option.textContent=student.name;
+function renderStudentManagement() {
+const select = document.getElementById('student-management-select');
+const actions = document.getElementById('student-management-actions');
+if (!select || !actions) return;
+const previousSelection = select.value;
+const students = Object.entries(dbUsers).filter(([, student]) => student && student.name)
+.sort((a, b) => a[1].name.localeCompare(b[1].name, 'de', { sensitivity: 'base' }));
+select.innerHTML = '<option value="">Fahrschüler auswählen ...</option>';
+students.forEach(([key, student]) => {
+const option = document.createElement('option');
+option.value = key;
+option.textContent = student.name;
 select.appendChild(option);
 });
-if(!students.length){
-select.innerHTML='<option value="">Noch keine Fahrschüler angelegt</option>';
-actions.innerHTML='';
+if (!students.length) {
+select.innerHTML = '<option value="">Noch keine Fahrschüler angelegt</option>';
+actions.innerHTML = '';
 return;
 }
-if(students.some(([key])=>key===previousSelection))select.value=previousSelection;
-actions.innerHTML='';
-select.onchange=()=>showStudentManagementActions(select.value);
+if (students.some(([key]) => key === previousSelection)) select.value = previousSelection;
+actions.innerHTML = '';
+select.onchange = () => showStudentManagementActions(select.value);
 showStudentManagementActions(select.value);
-function showStudentManagementActions(studentKey){
-actions.innerHTML='';
-if(!studentKey||!dbUsers[studentKey])return;
-const edit=document.createElement('button');
-edit.className='btn-mil';
-edit.textContent='Bearbeiten';
-edit.addEventListener('click',()=>editStudent(studentKey));
-const del=document.createElement('button');
-del.className='btn-mil btn-alert';
-del.textContent='Löschen';
-del.addEventListener('click',()=>deleteStudent(studentKey));
-actions.append(edit,del);
+function showStudentManagementActions(studentKey) {
+actions.innerHTML = '';
+if (!studentKey || !dbUsers[studentKey]) return;
+const edit = document.createElement('button');
+edit.className = 'btn-mil';
+edit.textContent = 'Bearbeiten';
+edit.addEventListener('click', () => editStudent(studentKey));
+const del = document.createElement('button');
+del.className = 'btn-mil btn-alert';
+del.textContent = 'Löschen';
+del.addEventListener('click', () => deleteStudent(studentKey));
+actions.append(edit, del);
 }
 }
-async function editStudent(studentKey){
-const student=dbUsers[studentKey];
-if(!student)return;
-const oldName=student.name;
-const newName=prompt("Neuen Namen für den Fahrschüler eingeben:",oldName);
-if(newName===null)return;
-const cleanName=newName.trim();
-if(!cleanName)return alert("Der Name darf nicht leer sein.");
-const duplicate=Object.entries(dbUsers).some(([key,item])=>key!==studentKey&&item.name&&item.name.toLowerCase()===cleanName.toLowerCase());
-if(duplicate)return alert("Ein Fahrschüler mit diesem Namen existiert bereits.");
-try{
-const changes={};
-Object.entries(weekData).forEach(([slotKey,slot])=>{
-if(!slot||typeof slot.status!=="string")return;
-if(slot.status===oldName)changes[`${slotKey}/status`]=cleanName;
-else if(slot.status===`${oldName} (wartet)`)changes[`${slotKey}/status`]=`${cleanName} (wartet)`;
+async function editStudent(studentKey) {
+const student = dbUsers[studentKey];
+if (!student) return;
+const oldName = student.name;
+const newName = prompt("Neuen Namen für den Fahrschüler eingeben:", oldName);
+if (newName === null) return;
+const cleanName = newName.trim();
+if (!cleanName) return alert("Der Name darf nicht leer sein.");
+const duplicate = Object.entries(dbUsers).some(([key, item]) =>
+key !== studentKey && item.name && item.name.toLowerCase() === cleanName.toLowerCase()
+);
+if (duplicate) return alert("Ein Fahrschüler mit diesem Namen existiert bereits.");
+try {
+const changes = {};
+Object.entries(weekData).forEach(([slotKey, slot]) => {
+if (!slot || typeof slot.status !== "string") return;
+if (slot.status === oldName) changes[`${slotKey}/status`] = cleanName;
+else if (slot.status === `${oldName} (wartet)`) changes[`${slotKey}/status`] = `${cleanName} (wartet)`;
 });
-await update(ref(db,`schueler/${studentKey}`),{name:cleanName});
-if(Object.keys(changes).length)await update(ref(db,"wochenplan/"),changes);
-if(userRole==="student"&&currentUser===oldName){
-currentUser=cleanName;
+await update(ref(db, `schueler/${studentKey}`), { name: cleanName });
+if (Object.keys(changes).length) await update(ref(db, "wochenplan/"), changes);
+if (userRole === "student" && currentUser === oldName) {
+currentUser = cleanName;
 saveSession();
-document.getElementById('user-info').innerText=`${currentUser} [${userRole.toUpperCase()}]`;
+document.getElementById('user-info').innerText = `${currentUser} [${userRole.toUpperCase()}]`;
 }
 alert("Fahrschüler wurde umbenannt.");
-}catch(err){alert("Fehler beim Bearbeiten: "+err.message);}
+} catch (err) {
+alert("Fehler beim Bearbeiten: " + err.message);
 }
-async function deleteStudent(studentKey){
-const student=dbUsers[studentKey];
-if(!student)return;
-if(!confirm(`Fahrschüler '${student.name}' wirklich löschen? Seine Fahrstunden im Wochenplan werden freigegeben.`))return;
-try{
-const changes={};
-Object.entries(weekData).forEach(([slotKey,slot])=>{
-if(!slot||typeof slot.status!=="string")return;
-if(slot.status===student.name||slot.status===`${student.name} (wartet)`){
-changes[`${slotKey}/status`]="-";
-changes[`${slotKey}/location`]="";
+}
+async function deleteStudent(studentKey) {
+const student = dbUsers[studentKey];
+if (!student) return;
+if (!confirm(`Fahrschüler '${student.name}' wirklich löschen? Seine Fahrstunden im Wochenplan werden freigegeben.`)) return;
+try {
+const changes = {};
+Object.entries(weekData).forEach(([slotKey, slot]) => {
+if (!slot || typeof slot.status !== "string") return;
+if (slot.status === student.name || slot.status === `${student.name} (wartet)`) {
+changes[`${slotKey}/status`] = "-";
+changes[`${slotKey}/location`] = "";
 }
 });
-await remove(ref(db,`schueler/${studentKey}`));
-if(Object.keys(changes).length)await update(ref(db,"wochenplan/"),changes);
+await remove(ref(db, `schueler/${studentKey}`));
+if (Object.keys(changes).length) await update(ref(db, "wochenplan/"), changes);
 alert("Fahrschüler wurde gelöscht.");
-}catch(err){alert("Fehler beim Löschen: "+err.message);}
+} catch (err) {
+alert("Fehler beim Löschen: " + err.message);
 }
-function renderPickupLocationSelect(){
-const select=document.getElementById('modal-location-select');
-if(!select)return;
-const previous=select.value;
-select.innerHTML="";
-pickupLocations.forEach(location=>{
-const option=document.createElement('option');
-option.value=location;
-option.textContent=location;
+}
+function renderPickupLocationSelect() {
+const select = document.getElementById('modal-location-select');
+if (!select) return;
+const previous = select.value;
+select.innerHTML = "";
+pickupLocations.forEach(location => {
+const option = document.createElement('option');
+option.value = location;
+option.textContent = location;
 select.appendChild(option);
 });
-if(previous&&pickupLocations.includes(previous))select.value=previous;
+if (previous && pickupLocations.includes(previous)) select.value = previous;
 }
-function renderLocationManagement(){
-const select=document.getElementById('location-management-select');
-const actions=document.getElementById('location-management-actions');
-if(!select||!actions)return;
-const previousSelection=select.value;
-select.innerHTML='<option value="">Abholort auswählen ...</option>';
-pickupLocations.forEach((location,index)=>{
-const option=document.createElement('option');
-option.value=String(index);
-option.textContent=location;
+function renderLocationManagement() {
+const select = document.getElementById('location-management-select');
+const actions = document.getElementById('location-management-actions');
+if (!select || !actions) return;
+const previousSelection = select.value;
+select.innerHTML = '<option value="">Abholort auswählen ...</option>';
+pickupLocations.forEach((location, index) => {
+const option = document.createElement('option');
+option.value = String(index);
+option.textContent = location;
 select.appendChild(option);
 });
-if(!pickupLocations.length){
-select.innerHTML='<option value="">Noch keine Abholorte angelegt</option>';
-actions.innerHTML='';
+if (!pickupLocations.length) {
+select.innerHTML = '<option value="">Noch keine Abholorte angelegt</option>';
+actions.innerHTML = '';
 return;
 }
-if(previousSelection!==''&&Number(previousSelection)<pickupLocations.length)select.value=previousSelection;
-function showLocationManagementActions(){
-actions.innerHTML='';
-const index=Number(select.value);
-if(select.value===''||!Number.isInteger(index)||!pickupLocations[index])return;
-const edit=document.createElement('button');
-edit.className='btn-mil';
-edit.textContent='Bearbeiten';
-edit.addEventListener('click',()=>editPickupLocation(index));
-const del=document.createElement('button');
-del.className='btn-mil btn-alert';
-del.textContent='Löschen';
-del.addEventListener('click',()=>deletePickupLocation(index));
-actions.append(edit,del);
+if (previousSelection !== '' && Number(previousSelection) < pickupLocations.length) {
+select.value = previousSelection;
 }
-select.onchange=showLocationManagementActions;
+function showLocationManagementActions() {
+actions.innerHTML = '';
+const index = Number(select.value);
+if (select.value === '' || !Number.isInteger(index) || !pickupLocations[index]) return;
+const edit = document.createElement('button');
+edit.className = 'btn-mil';
+edit.textContent = 'Bearbeiten';
+edit.addEventListener('click', () => editPickupLocation(index));
+const del = document.createElement('button');
+del.className = 'btn-mil btn-alert';
+del.textContent = 'Löschen';
+del.addEventListener('click', () => deletePickupLocation(index));
+actions.append(edit, del);
+}
+select.onchange = showLocationManagementActions;
 showLocationManagementActions();
 }
-document.getElementById('add-location-btn').addEventListener('click',async()=>{
-const input=document.getElementById('new-location-name');
-const name=input.value.trim();
-if(!name)return alert("Bitte einen Abholort eingeben.");
-if(pickupLocations.some(item=>item.toLowerCase()===name.toLowerCase()))return alert("Dieser Abholort existiert bereits.");
-try{
-const updatedLocations=[...pickupLocations,name];
-await set(ref(db,"einstellungen/abholorte"),updatedLocations);
-pickupLocations=updatedLocations;
-renderPickupLocationSelect();
-renderLocationManagement();
-input.value="";
-}catch(err){alert("Fehler beim Speichern des Abholorts: "+err.message);}
-});
-async function editPickupLocation(index){
-const oldName=pickupLocations[index];
-const answer=prompt("Neuen Namen für den Abholort eingeben:",oldName);
-if(answer===null)return;
-const newName=answer.trim();
-if(!newName)return alert("Der Abholort darf nicht leer sein.");
-if(pickupLocations.some((item,i)=>i!==index&&item.toLowerCase()===newName.toLowerCase()))return alert("Dieser Abholort existiert bereits.");
-try{
-const updatedLocations=[...pickupLocations];
-updatedLocations[index]=newName;
-const changes={};
-Object.entries(weekData).forEach(([slotKey,slot])=>{
-if(slot&&slot.location===oldName)changes[`${slotKey}/location`]=newName;
-});
-await set(ref(db,"einstellungen/abholorte"),updatedLocations);
-pickupLocations=updatedLocations;
-renderPickupLocationSelect();
-renderLocationManagement();
-if(Object.keys(changes).length)await update(ref(db,"wochenplan/"),changes);
-}catch(err){alert("Fehler beim Bearbeiten des Abholorts: "+err.message);}
+document.getElementById('add-location-btn').addEventListener('click', async () => {
+const input = document.getElementById('new-location-name');
+const name = input.value.trim();
+if (!name) return alert("Bitte einen Abholort eingeben.");
+if (pickupLocations.some(item => item.toLowerCase() === name.toLowerCase())) {
+return alert("Dieser Abholort existiert bereits.");
 }
-async function deletePickupLocation(index){
-const name=pickupLocations[index];
-if(!confirm(`Abholort '${name}' wirklich löschen? Bereits eingetragene Buchungen verlieren diesen Abholort.`))return;
-try{
-const updatedLocations=pickupLocations.filter((_,i)=>i!==index);
-const changes={};
-Object.entries(weekData).forEach(([slotKey,slot])=>{
-if(slot&&slot.location===name)changes[`${slotKey}/location`]="";
-});
-await set(ref(db,"einstellungen/abholorte"),updatedLocations);
-pickupLocations=updatedLocations;
+try {
+const updatedLocations = [...pickupLocations, name];
+await set(ref(db, "einstellungen/abholorte"), updatedLocations);
+pickupLocations = updatedLocations;
 renderPickupLocationSelect();
 renderLocationManagement();
-if(Object.keys(changes).length)await update(ref(db,"wochenplan/"),changes);
-}catch(err){alert("Fehler beim Löschen des Abholorts: "+err.message);}
+input.value = "";
+} catch (err) {
+alert("Fehler beim Speichern des Abholorts: " + err.message);
 }
-document.getElementById('reset-times-btn').addEventListener('click',()=>{
-if(confirm("Möchtest du alle Zeiten und Eintragungen wirklich auf die DSTT-Standardeinteilung zurücksetzen?")){
-Promise.all([remove(ref(db,"wochenstruktur/")),set(ref(db,"wochenplan/"),createDefaultWeekSchedule())]).then(()=>{
+});
+async function editPickupLocation(index) {
+const oldName = pickupLocations[index];
+const answer = prompt("Neuen Namen für den Abholort eingeben:", oldName);
+if (answer === null) return;
+const newName = answer.trim();
+if (!newName) return alert("Der Abholort darf nicht leer sein.");
+if (pickupLocations.some((item, i) => i !== index && item.toLowerCase() === newName.toLowerCase())) {
+return alert("Dieser Abholort existiert bereits.");
+}
+try {
+const updatedLocations = [...pickupLocations];
+updatedLocations[index] = newName;
+const changes = {};
+Object.entries(weekData).forEach(([slotKey, slot]) => {
+if (slot && slot.location === oldName) changes[`${slotKey}/location`] = newName;
+});
+await set(ref(db, "einstellungen/abholorte"), updatedLocations);
+pickupLocations = updatedLocations;
+renderPickupLocationSelect();
+renderLocationManagement();
+if (Object.keys(changes).length) await update(ref(db, "wochenplan/"), changes);
+} catch (err) {
+alert("Fehler beim Bearbeiten des Abholorts: " + err.message);
+}
+}
+async function deletePickupLocation(index) {
+const name = pickupLocations[index];
+if (!confirm(`Abholort '${name}' wirklich löschen? Bereits eingetragene Buchungen verlieren diesen Abholort.`)) return;
+try {
+const updatedLocations = pickupLocations.filter((_, i) => i !== index);
+const changes = {};
+Object.entries(weekData).forEach(([slotKey, slot]) => {
+if (slot && slot.location === name) changes[`${slotKey}/location`] = "";
+});
+await set(ref(db, "einstellungen/abholorte"), updatedLocations);
+pickupLocations = updatedLocations;
+renderPickupLocationSelect();
+renderLocationManagement();
+if (Object.keys(changes).length) await update(ref(db, "wochenplan/"), changes);
+} catch (err) {
+alert("Fehler beim Löschen des Abholorts: " + err.message);
+}
+}
+// DSTT zurücksetzen: alte individuelle Zeiten und Eintragungen löschen.
+// Danach wird der neue Standardplan für alle Wochentage gespeichert.
+document.getElementById('reset-times-btn').addEventListener('click', () => {
+if (confirm("Möchtest du alle Zeiten und Eintragungen wirklich auf die DSTT-Standardeinteilung zurücksetzen?")) {
+Promise.all([
+remove(ref(db, "wochenstruktur/")),
+set(ref(db, "wochenplan/"), createDefaultWeekSchedule())
+])
+.then(() => {
 alert("Zeiten und Eintragungen wurden erfolgreich auf die DSTT-Standardwerte zurückgesetzt!");
-}).catch(err=>{alert("Fehler beim Zurücksetzen: "+err.message);});
+})
+.catch((err) => {
+alert("Fehler beim Zurücksetzen: " + err.message);
+});
 }
 });
-function loadStudentList(){
-const select=document.getElementById('modal-student-select');
-select.innerHTML="";
-const studentNames=Object.values(dbUsers).map(student=>student.name).filter(name=>name).sort((a,b)=>a.localeCompare(b,'de',{sensitivity:'base'}));
-studentNames.forEach(name=>{
-const option=document.createElement('option');
-option.value=name;
-option.textContent=name;
+function loadStudentList() {
+const select = document.getElementById('modal-student-select');
+select.innerHTML = "";
+const studentNames = Object.values(dbUsers)
+.map(student => student.name)
+.filter(name => name)
+.sort((a, b) => a.localeCompare(b, 'de', { sensitivity: 'base' }));
+studentNames.forEach(name => {
+const option = document.createElement('option');
+option.value = name;
+option.textContent = name;
 select.appendChild(option);
 });
 renderStudentManagement();
 }
-function renderSchedule(){
-const tabsContainer=document.getElementById('day-tabs-container');
-tabsContainer.innerHTML="";
-DAYS.forEach(day=>{
-const tabBtn=document.createElement('button');
-tabBtn.className=`day-tab-btn ${day===activeDay?'active':''}`;
-tabBtn.innerText=day;
-tabBtn.onclick=()=>{
-activeDay=day;
+function renderSchedule() {
+const tabsContainer = document.getElementById('day-tabs-container');
+tabsContainer.innerHTML = "";
+DAYS.forEach(day => {
+const tabBtn = document.createElement('button');
+tabBtn.className = `day-tab-btn ${day === activeDay ? 'active' : ''}`;
+tabBtn.innerText = day;
+tabBtn.onclick = () => {
+activeDay = day;
 renderSchedule();
 };
 tabsContainer.appendChild(tabBtn);
 });
-const scheduleContainer=document.getElementById('schedule-container');
-scheduleContainer.innerHTML="";
-const dayCol=document.createElement('div');
-dayCol.className='day-column';
-let freeMinutes=0;
-let bookedMinutes=0;
-const daySlots=getSlotsForDay(activeDay);
-daySlots.forEach(slot=>{
-const slotKey=`${activeDay}_${slot.id}`;
-const slotState=weekData[slotKey]||{status:"-",type:"Übungsfahrt",location:""};
-if(slotState.status==="frei")freeMinutes+=slot.duration;
-if(slotState.status!=="-"&&slotState.status!=="frei"&&!slotState.status.includes("(wartet)")&&slotState.status!=="Theorieunterricht"&&slotState.status!=="Pause"&&slotState.status!=="Termin")bookedMinutes+=slot.duration;
+const scheduleContainer = document.getElementById('schedule-container');
+scheduleContainer.innerHTML = "";
+const dayCol = document.createElement('div');
+dayCol.className = 'day-column';
+let freeMinutes = 0;
+let bookedMinutes = 0;
+const daySlots = getSlotsForDay(activeDay);
+daySlots.forEach(slot => {
+const slotKey = `${activeDay}_${slot.id}`;
+const slotState = weekData[slotKey] || {
+status: "-",
+type: "Übungsfahrt",
+location: ""
+};
+if (slotState.status === "frei") {
+freeMinutes += slot.duration;
+}
+if (
+slotState.status !== "-"
+&& slotState.status !== "frei"
+&& !slotState.status.includes("(wartet)")
+&& slotState.status !== "Theorieunterricht"
+&& slotState.status !== "Pause"
+&& slotState.status !== "Termin"
+) {
+bookedMinutes += slot.duration;
+}
 });
-const bookedColor=bookedMinutes>495?"var(--alert-red)":"#f39a32";
-let headerHtml=`
+const bookedColor = bookedMinutes > 495
+? "var(--alert-red)"
+: "#f39a32";
+let headerHtml = `
 <span>Frei: <b style="color:var(--color-frei)">${freeMinutes}m</b></span>
 <span>Stundenplan // ${activeDay}</span>
 <span>Gebucht: <b style="color:${bookedColor}">${bookedMinutes}m</b></span>
 `;
-let html=`<div class="day-header">${headerHtml}</div><div class="slots-grid">`;
-daySlots.forEach(slot=>{
-const slotKey=`${activeDay}_${slot.id}`;
-const slotState=weekData[slotKey]||{status:"-",type:"Übungsfahrt",location:""};
-let displayStatus=slotState.status;
-let isOwnBooking=false;
-if(userRole==="student"){
-if(slotState.status!=="-"&&slotState.status!=="frei"&&slotState.status!=="Theorieunterricht"&&slotState.status!=="Pause"&&slotState.status!=="Termin"){
-const cleanStatus=slotState.status.replace(" (wartet)","").trim();
-if(cleanStatus.toLowerCase()===currentUser.toLowerCase()){
-isOwnBooking=true;
-displayStatus=slotState.status;
-}else{displayStatus="belegt";}
+let html = `<div class="day-header">${headerHtml}</div><div class="slots-grid">`;
+daySlots.forEach(slot => {
+const slotKey = `${activeDay}_${slot.id}`;
+const slotState = weekData[slotKey] || {
+status: "-",
+type: "Übungsfahrt",
+location: ""
+};
+let displayStatus = slotState.status;
+let isOwnBooking = false;
+if (userRole === "student") {
+if (
+slotState.status !== "-"
+&& slotState.status !== "frei"
+&& slotState.status !== "Theorieunterricht"
+&& slotState.status !== "Pause"
+&& slotState.status !== "Termin"
+) {
+const cleanStatus = slotState.status.replace(" (wartet)", "").trim();
+if (cleanStatus.toLowerCase() === currentUser.toLowerCase()) {
+isOwnBooking = true;
+displayStatus = slotState.status;
+} else {
+displayStatus = "belegt";
 }
 }
-const isFrei=displayStatus==="frei";
-const isPause=displayStatus==="Pause";
-const isWartet=displayStatus&&displayStatus.includes("(wartet)");
-const isTheorie=displayStatus==="Theorieunterricht";
-const isTermin=displayStatus==="Termin";
-const isBelegt=displayStatus==="belegt";
-const isEmpty=displayStatus==="-";
-const isGebucht=!isFrei&&!isPause&&!isWartet&&!isTheorie&&!isTermin&&!isBelegt&&!isEmpty;
-const rawType=slotState.type?slotState.type.trim():"Übungsfahrt";
-html+=`
+}
+const isFrei = displayStatus === "frei";
+const isPause = displayStatus === "Pause";
+const isWartet = displayStatus && displayStatus.includes("(wartet)");
+const isTheorie = displayStatus === "Theorieunterricht";
+const isTermin = displayStatus === "Termin";
+const isBelegt = displayStatus === "belegt";
+const isEmpty = displayStatus === "-";
+const isGebucht =
+!isFrei && !isPause && !isWartet && !isTheorie
+&& !isTermin && !isBelegt && !isEmpty;
+const rawType = slotState.type
+? slotState.type.trim()
+: "Übungsfahrt";
+html += `
 <div class="slot-card">
 <div class="slot-left">
-${userRole==="admin"?`
-<div class="slot-time-clickable" onclick="openTimeClockModal('${activeDay}','${slot.id}','${slot.time}')">${slot.time}</div>
-`:`<div class="slot-time-static">${slot.time}</div>`}
+${userRole === "admin" ? `
+<div class="slot-time-clickable"
+onclick="openTimeClockModal('${activeDay}', '${slot.id}', '${slot.time}')">
+${slot.time}
+</div>
+` : `
+<div class="slot-time-static">${slot.time}</div>
+`}
 </div>
 <div class="slot-center">
-<div class="slot-status ${isFrei?'frei':''} ${isGebucht?'gebucht':''} ${isPause?'pause':''} ${isWartet?'wartet':''} ${isTheorie?'theorie':''} ${isTermin?'termin':''} ${isBelegt?'belegt':''} ${isEmpty?'empty':''}" onclick="handleStatusClick('${activeDay}','${slot.id}','${slotState.status}')">${displayStatus}</div>
-${(userRole==="admin"||isOwnBooking)&&slotState.location?`<div style="font-size:.75rem;color:var(--highlight-yellow);text-align:center;margin-top:2px;">📍 ${slotState.location}</div>`:''}
+<div class="slot-status
+${isFrei ? 'frei' : ''}
+${isGebucht ? 'gebucht' : ''}
+${isPause ? 'pause' : ''}
+${isWartet ? 'wartet' : ''}
+${isTheorie ? 'theorie' : ''}
+${isTermin ? 'termin' : ''}
+${isBelegt ? 'belegt' : ''}
+${isEmpty ? 'empty' : ''}"
+onclick="handleStatusClick('${activeDay}', '${slot.id}', '${slotState.status}')">
+${displayStatus}
+</div>
+${(userRole === "admin" || isOwnBooking) && slotState.location
+? `<div style="font-size:0.75rem; color:var(--highlight-yellow); text-align:center; margin-top:2px;">📍 ${slotState.location}</div>`
+: ''}
 </div>
 <div class="slot-right">
 <div>${slot.duration} Min.</div>
-${slotState.status!=="-"&&slotState.status!=="Theorieunterricht"&&slotState.status!=="Termin"&&(userRole==="admin"||isOwnBooking)?`
-<div class="slot-type ${rawType==='Fahrprüfung'?'slot-type-fahrprüfung':''}" onclick="cycleType('${activeDay}','${slot.id}')">${rawType}</div>
-`:''}
+${slotState.status !== "-"
+&& slotState.status !== "Theorieunterricht"
+&& slotState.status !== "Termin"
+&& (userRole === "admin" || isOwnBooking)
+? `
+<div class="slot-type ${rawType === 'Fahrprüfung' ? 'slot-type-fahrprüfung' : ''}"
+onclick="cycleType('${activeDay}', '${slot.id}')">
+${rawType}
+</div>
+`
+: ''}
 </div>
 </div>
 `;
 });
-html+=`</div>`;
-dayCol.innerHTML=html;
+html += `</div>`;
+dayCol.innerHTML = html;
 scheduleContainer.appendChild(dayCol);
 }
-let activeTimeDay=null;
-let activeTimeSlotId=null;
-let selectedStartTime="07:00";
-let selectedEndTime="08:30";
-const TIME_OPTIONS=[];
-for(let h=7;h<=23;h++){
-for(let m=0;m<60;m+=5){
-const hh=String(h).padStart(2,'0');
-const mm=String(m).padStart(2,'0');
+let activeTimeDay = null;
+let activeTimeSlotId = null;
+let selectedStartTime = "07:00";
+let selectedEndTime = "08:30";
+const TIME_OPTIONS = [];
+for (let h = 7; h <= 23; h++) {
+for (let m = 0; m < 60; m += 5) {
+const hh = String(h).padStart(2, '0');
+const mm = String(m).padStart(2, '0');
 TIME_OPTIONS.push(`${hh}:${mm}`);
 }
 }
+// 24:00 als auswählbare Endzeit ergänzen.
 TIME_OPTIONS.push("24:00");
-window.openTimeClockModal=(day,slotId,currentTimeRange)=>{
-if(userRole!=="admin")return;
-activeTimeDay=day;
-activeTimeSlotId=slotId;
-const parts=currentTimeRange.split('-').map(s=>s.trim());
-selectedStartTime=parts[0]||"07:00";
-selectedEndTime=parts[1]||"08:30";
-document.getElementById('time-clock-subtitle').innerText=`${day} // Slot ${slotId.toUpperCase()}`;
+window.openTimeClockModal = (day, slotId, currentTimeRange) => {
+if (userRole !== "admin") return;
+activeTimeDay = day;
+activeTimeSlotId = slotId;
+const parts = currentTimeRange.split('-').map(s => s.trim());
+selectedStartTime = parts[0] || "07:00";
+selectedEndTime = parts[1] || "08:30";
+document.getElementById('time-clock-subtitle').innerText =
+`${day} // Slot ${slotId.toUpperCase()}`;
 buildTimeSelectors();
-document.getElementById('time-clock-modal').style.display='flex';
+document.getElementById('time-clock-modal').style.display = 'flex';
 };
-function buildTimeSelectors(){
-const startBox=document.getElementById('start-time-scroll');
-const endBox=document.getElementById('end-time-scroll');
-startBox.innerHTML="";
-endBox.innerHTML="";
-TIME_OPTIONS.forEach(time=>{
-const btnStart=document.createElement('button');
-btnStart.className=`time-option-btn ${time===selectedStartTime?'selected':''}`;
-btnStart.innerText=time;
-btnStart.onclick=()=>{
-selectedStartTime=time;
+function buildTimeSelectors() {
+const startBox = document.getElementById('start-time-scroll');
+const endBox = document.getElementById('end-time-scroll');
+startBox.innerHTML = "";
+endBox.innerHTML = "";
+TIME_OPTIONS.forEach(time => {
+const btnStart = document.createElement('button');
+btnStart.className = `time-option-btn ${time === selectedStartTime ? 'selected' : ''}`;
+btnStart.innerText = time;
+btnStart.onclick = () => {
+selectedStartTime = time;
 highlightSelectedTimes();
 };
 startBox.appendChild(btnStart);
-const btnEnd=document.createElement('button');
-btnEnd.className=`time-option-btn ${time===selectedEndTime?'selected':''}`;
-btnEnd.innerText=time;
-btnEnd.onclick=()=>{
-selectedEndTime=time;
+const btnEnd = document.createElement('button');
+btnEnd.className = `time-option-btn ${time === selectedEndTime ? 'selected' : ''}`;
+btnEnd.innerText = time;
+btnEnd.onclick = () => {
+selectedEndTime = time;
+highlightSelectedTimes();
+};
+btnEnd.onclick = () => {
+selectedEndTime = time;
 highlightSelectedTimes();
 };
 endBox.appendChild(btnEnd);
 });
 }
-function highlightSelectedTimes(){
-document.querySelectorAll('#start-time-scroll .time-option-btn').forEach(btn=>{
-if(btn.innerText===selectedStartTime)btn.classList.add('selected');
-else btn.classList.remove('selected');
+function highlightSelectedTimes() {
+document.querySelectorAll('#start-time-scroll .time-option-btn').forEach(btn => {
+if (btn.innerText === selectedStartTime) {
+btn.classList.add('selected');
+} else {
+btn.classList.remove('selected');
+}
 });
-document.querySelectorAll('#end-time-scroll .time-option-btn').forEach(btn=>{
-if(btn.innerText===selectedEndTime)btn.classList.add('selected');
-else btn.classList.remove('selected');
+document.querySelectorAll('#end-time-scroll .time-option-btn').forEach(btn => {
+if (btn.innerText === selectedEndTime) {
+btn.classList.add('selected');
+} else {
+btn.classList.remove('selected');
+}
 });
 }
-window.applyQuickDuration=durationMinutes=>{
-const [sh,sm]=selectedStartTime.split(':').map(Number);
-const startTotalMins=sh*60+sm;
-const endTotalMins=startTotalMins+durationMinutes;
-const eh=Math.floor(endTotalMins/60);
-const em=endTotalMins%60;
-if(endTotalMins===24*60)selectedEndTime="24:00";
-else selectedEndTime=`${String(eh%24).padStart(2,'0')}:${String(em).padStart(2,'0')}`;
+window.applyQuickDuration = (durationMinutes) => {
+const [sh, sm] = selectedStartTime.split(':').map(Number);
+const startTotalMins = sh * 60 + sm;
+const endTotalMins = startTotalMins + durationMinutes;
+const eh = Math.floor(endTotalMins / 60);
+const em = endTotalMins % 60;
+if (endTotalMins === 24 * 60) {
+selectedEndTime = "24:00";
+} else {
+selectedEndTime =
+`${String(eh % 24).padStart(2, '0')}:${String(em).padStart(2, '0')}`;
+}
 highlightSelectedTimes();
 };
-document.getElementById('time-clock-save').onclick=()=>{
-const newTimeRange=`${selectedStartTime} - ${selectedEndTime}`;
-const calculatedDuration=flexCalculateDuration(newTimeRange);
-if(calculatedDuration===null||calculatedDuration<=0){alert("Bitte eine gültige Zeitspanne auswählen!");return;}
-let daySlots=JSON.parse(JSON.stringify(getSlotsForDay(activeTimeDay)));
-const slotIdx=daySlots.findIndex(s=>s.id===activeTimeSlotId);
-if(slotIdx!==-1){
-daySlots[slotIdx].time=newTimeRange;
-daySlots[slotIdx].duration=calculatedDuration;
-set(ref(db,`wochenstruktur/ZEITEN_${activeTimeDay}`),daySlots).then(()=>{
-document.getElementById('time-clock-modal').style.display='none';
-}).catch(err=>{alert("Fehler beim Speichern in Firebase: "+err.message);});
+document.getElementById('time-clock-save').onclick = () => {
+const newTimeRange = `${selectedStartTime} - ${selectedEndTime}`;
+const calculatedDuration = flexCalculateDuration(newTimeRange);
+if (calculatedDuration === null || calculatedDuration <= 0) {
+alert("Bitte eine gültige Zeitspanne auswählen!");
+return;
+}
+let daySlots = JSON.parse(JSON.stringify(getSlotsForDay(activeTimeDay)));
+const slotIdx = daySlots.findIndex(s => s.id === activeTimeSlotId);
+if (slotIdx !== -1) {
+daySlots[slotIdx].time = newTimeRange;
+daySlots[slotIdx].duration = calculatedDuration;
+set(ref(db, `wochenstruktur/ZEITEN_${activeTimeDay}`), daySlots)
+.then(() => {
+document.getElementById('time-clock-modal').style.display = 'none';
+})
+.catch((err) => {
+alert("Fehler beim Speichern in Firebase: " + err.message);
+});
 }
 };
-document.getElementById('time-clock-delete').onclick=()=>{
-if(confirm("Möchtest du die benutzerdefinierte Zeit dieses Slots wirklich löschen/auf Standard zurücksetzen?")){
-let daySlots=JSON.parse(JSON.stringify(getSlotsForDay(activeTimeDay)));
-const slotIdx=daySlots.findIndex(s=>s.id===activeTimeSlotId);
-if(slotIdx!==-1){
-daySlots.splice(slotIdx,1);
-let updateObj={};
-if(daySlots.length===0)updateObj[`ZEITEN_${activeTimeDay}`]=null;
-else updateObj[`ZEITEN_${activeTimeDay}`]=daySlots;
-update(ref(db,"wochenstruktur/"),updateObj).then(()=>{
-document.getElementById('time-clock-modal').style.display='none';
-}).catch(err=>{alert("Fehler beim Löschen in Firebase: "+err.message);});
+document.getElementById('time-clock-delete').onclick = () => {
+if (confirm("Möchtest du die benutzerdefinierte Zeit dieses Slots wirklich löschen/auf Standard zurücksetzen?")) {
+let daySlots = JSON.parse(JSON.stringify(getSlotsForDay(activeTimeDay)));
+const slotIdx = daySlots.findIndex(s => s.id === activeTimeSlotId);
+if (slotIdx !== -1) {
+daySlots.splice(slotIdx, 1);
+let updateObj = {};
+if (daySlots.length === 0) {
+updateObj[`ZEITEN_${activeTimeDay}`] = null;
+} else {
+updateObj[`ZEITEN_${activeTimeDay}`] = daySlots;
+}
+update(ref(db, `wochenstruktur/`), updateObj)
+.then(() => {
+document.getElementById('time-clock-modal').style.display = 'none';
+})
+.catch((err) => {
+alert("Fehler beim Löschen in Firebase: " + err.message);
+});
 }
 }
 };
-document.getElementById('time-clock-cancel').onclick=()=>{
-document.getElementById('time-clock-modal').style.display='none';
+document.getElementById('time-clock-cancel').onclick = () => {
+document.getElementById('time-clock-modal').style.display = 'none';
 };
-window.handleStatusClick=(day,slotId,currentStatus)=>{
-if(userRole==="admin")openBookingModal(day,slotId);
-else if(currentStatus==="frei")openStudentRequestModal(day,slotId);
-else alert("Gebuchte oder angefragte Fahrstunden können nicht storniert werden. Bitte wende dich dafür an deinen Fahrlehrer.");
-};
-window.cycleType=(day,slotId)=>{
-if(userRole!=="admin")return;
-const slotKey=`${day}_${slotId}`;
-const slot=weekData[slotKey]||{};
-let currentType=slot.type?slot.type.trim():"Übungsfahrt";
-let nextType="Übungsfahrt";
-if(currentType==="Übungsfahrt")nextType="Sonderfahrt";
-else if(currentType==="Sonderfahrt")nextType="Prüfungsvorbereitung";
-else if(currentType==="Prüfungsvorbereitung")nextType="Prüfungssimulation";
-else if(currentType==="Prüfungssimulation")nextType="Fahrprüfung";
-else if(currentType==="Fahrprüfung")nextType="Schaltwagen";
-else if(currentType==="Schaltwagen")nextType="Termin";
-else nextType="Übungsfahrt";
-updateSlot(slotKey,{type:nextType});
-};
-function updateSlot(slotKey,data){
-const updated={...(weekData[slotKey]||{type:"Übungsfahrt"}),...data};
-set(ref(db,`wochenplan/${slotKey}`),updated);
+window.handleStatusClick = (day, slotId, currentStatus) => {
+if (userRole === "admin") {
+openBookingModal(day, slotId);
+} else {
+if (currentStatus === "frei") {
+openStudentRequestModal(day, slotId);
+} else {
+alert("Gebuchte oder angefragte Fahrstunden können nicht storniert werden. Bitte wende dich dafür an deinen Fahrlehrer.");
 }
-let currentTargetSlot=null;
-function openBookingModal(day,slotId){
-currentTargetSlot=`${day}_${slotId}`;
+}
+};
+window.cycleType = (day, slotId) => {
+if (userRole !== "admin") return;
+const slotKey = `${day}_${slotId}`;
+const slot = weekData[slotKey] || {};
+let currentType = slot.type ? slot.type.trim() : "Übungsfahrt";
+let nextType = "Übungsfahrt";
+if (currentType === "Übungsfahrt") nextType = "Sonderfahrt";
+else if (currentType === "Sonderfahrt") nextType = "Prüfungsvorbereitung";
+else if (currentType === "Prüfungsvorbereitung") nextType = "Prüfungssimulation";
+else if (currentType === "Prüfungssimulation") nextType = "Fahrprüfung";
+else if (currentType === "Fahrprüfung") nextType = "Schaltwagen";
+else if (currentType === "Schaltwagen") nextType = "Termin";
+else nextType = "Übungsfahrt";
+updateSlot(slotKey, { type: nextType });
+};
+function updateSlot(slotKey, data) {
+const updated = {
+...(weekData[slotKey] || { type: "Übungsfahrt" }),
+...data
+};
+set(ref(db, `wochenplan/${slotKey}`), updated);
+}
+let currentTargetSlot = null;
+function openBookingModal(day, slotId) {
+currentTargetSlot = `${day}_${slotId}`;
 document.getElementById('student-select-group').classList.remove('hidden');
 document.getElementById('lesson-type-group').classList.remove('hidden');
 document.getElementById('modal-termin-btn').classList.remove('hidden');
@@ -795,18 +1362,24 @@ document.getElementById('modal-theorie-btn').classList.remove('hidden');
 document.getElementById('modal-pause-btn').classList.remove('hidden');
 document.getElementById('modal-reset-btn').classList.remove('hidden');
 document.getElementById('modal-free-btn').classList.remove('hidden');
-const slotState=weekData[currentTargetSlot]||{};
-const studentSelect=document.getElementById('modal-student-select');
-const lessonTypeSelect=document.getElementById('modal-lesson-type-select');
-const locationSelect=document.getElementById('modal-location-select');
+const slotState = weekData[currentTargetSlot] || {};
+const studentSelect = document.getElementById('modal-student-select');
+const lessonTypeSelect = document.getElementById('modal-lesson-type-select');
+const locationSelect = document.getElementById('modal-location-select');
 renderPickupLocationSelect();
-if(slotState.status&&slotState.status.includes("(wartet)"))studentSelect.value=slotState.status.replace(" (wartet)","").trim();
-lessonTypeSelect.value=slotState.type?slotState.type.trim():"Übungsfahrt";
-if(slotState.location)locationSelect.value=slotState.location;
-document.getElementById('booking-modal').style.display='flex';
+if (slotState.status && slotState.status.includes("(wartet)")) {
+studentSelect.value = slotState.status.replace(" (wartet)", "").trim();
 }
-function openStudentRequestModal(day,slotId){
-currentTargetSlot=`${day}_${slotId}`;
+lessonTypeSelect.value = slotState.type
+? slotState.type.trim()
+: "Übungsfahrt";
+if (slotState.location) {
+locationSelect.value = slotState.location;
+}
+document.getElementById('booking-modal').style.display = 'flex';
+}
+function openStudentRequestModal(day, slotId) {
+currentTargetSlot = `${day}_${slotId}`;
 document.getElementById('student-select-group').classList.add('hidden');
 document.getElementById('lesson-type-group').classList.add('hidden');
 document.getElementById('modal-termin-btn').classList.add('hidden');
@@ -814,44 +1387,74 @@ document.getElementById('modal-theorie-btn').classList.add('hidden');
 document.getElementById('modal-pause-btn').classList.add('hidden');
 document.getElementById('modal-reset-btn').classList.add('hidden');
 document.getElementById('modal-free-btn').classList.add('hidden');
-document.getElementById('booking-modal').style.display='flex';
+document.getElementById('booking-modal').style.display = 'flex';
 }
-document.getElementById('modal-save-btn').onclick=()=>{
-const location=document.getElementById('modal-location-select').value;
-const lessonType=document.getElementById('modal-lesson-type-select').value;
-if(userRole==="admin"){
-const studentName=document.getElementById('modal-student-select').value;
-if(!studentName){alert("Bitte wählen Sie einen Fahrschüler aus!");return;}
-updateSlot(currentTargetSlot,{status:studentName,location:location,type:lessonType});
-}else{
-updateSlot(currentTargetSlot,{status:`${currentUser} (wartet)`,location:location});
+document.getElementById('modal-save-btn').onclick = () => {
+const location = document.getElementById('modal-location-select').value;
+const lessonType = document.getElementById('modal-lesson-type-select').value;
+if (userRole === "admin") {
+const studentName = document.getElementById('modal-student-select').value;
+if (!studentName) {
+alert("Bitte wählen Sie einen Fahrschüler aus!");
+return;
 }
-document.getElementById('booking-modal').style.display='none';
+updateSlot(currentTargetSlot, {
+status: studentName,
+location: location,
+type: lessonType
+});
+} else {
+updateSlot(currentTargetSlot, {
+status: `${currentUser} (wartet)`,
+location: location
+});
+}
+document.getElementById('booking-modal').style.display = 'none';
 };
-document.getElementById('modal-termin-btn').onclick=()=>{
-updateSlot(currentTargetSlot,{status:"Termin",location:"",type:"Termin"});
-document.getElementById('booking-modal').style.display='none';
+document.getElementById('modal-termin-btn').onclick = () => {
+updateSlot(currentTargetSlot, {
+status: "Termin",
+location: "",
+type: "Termin"
+});
+document.getElementById('booking-modal').style.display = 'none';
 };
-document.getElementById('modal-theorie-btn').onclick=()=>{
-updateSlot(currentTargetSlot,{status:"Theorieunterricht",location:"",type:"Übungsfahrt"});
-document.getElementById('booking-modal').style.display='none';
+document.getElementById('modal-theorie-btn').onclick = () => {
+updateSlot(currentTargetSlot, {
+status: "Theorieunterricht",
+location: "",
+type: "Übungsfahrt"
+});
+document.getElementById('booking-modal').style.display = 'none';
 };
-document.getElementById('modal-pause-btn').onclick=()=>{
-updateSlot(currentTargetSlot,{status:"Pause",location:"",type:"Übungsfahrt"});
-document.getElementById('booking-modal').style.display='none';
+document.getElementById('modal-pause-btn').onclick = () => {
+updateSlot(currentTargetSlot, {
+status: "Pause",
+location: "",
+type: "Übungsfahrt"
+});
+document.getElementById('booking-modal').style.display = 'none';
 };
-document.getElementById('modal-reset-btn').onclick=()=>{
-updateSlot(currentTargetSlot,{status:"-",location:"",type:"Übungsfahrt"});
-document.getElementById('booking-modal').style.display='none';
+document.getElementById('modal-reset-btn').onclick = () => {
+updateSlot(currentTargetSlot, {
+status: "-",
+location: "",
+type: "Übungsfahrt"
+});
+document.getElementById('booking-modal').style.display = 'none';
 };
-document.getElementById('modal-free-btn').onclick=()=>{
-updateSlot(currentTargetSlot,{status:"frei",location:"",type:"Übungsfahrt"});
-document.getElementById('booking-modal').style.display='none';
+document.getElementById('modal-free-btn').onclick = () => {
+updateSlot(currentTargetSlot, {
+status: "frei",
+location: "",
+type: "Übungsfahrt"
+});
+document.getElementById('booking-modal').style.display = 'none';
 };
-document.getElementById('modal-cancel-btn').onclick=()=>{
-document.getElementById('booking-modal').style.display='none';
+document.getElementById('modal-cancel-btn').onclick = () => {
+document.getElementById('booking-modal').style.display = 'none';
 };
-document.getElementById('logout-btn').addEventListener('click',()=>{
+document.getElementById('logout-btn').addEventListener('click', () => {
 localStorage.removeItem('hq_current_user');
 localStorage.removeItem('hq_user_role');
 location.reload();
